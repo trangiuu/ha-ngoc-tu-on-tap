@@ -199,8 +199,8 @@
     }
     .sidebar {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
-      box-shadow: var(--shadow-sm); overflow: hidden; position: sticky; top: 110px;
-      max-height: calc(100vh - 130px); display: flex; flex-direction: column;
+      box-shadow: var(--shadow-sm); overflow: hidden; position: sticky; top: calc(var(--header-h, 120px) + 14px);
+      max-height: calc(100vh - var(--header-h, 120px) - 28px); display: flex; flex-direction: column;
     }
     .sidebar-header {
       padding: 14px 16px; border-bottom: 1px solid var(--border);
@@ -612,11 +612,34 @@
       margin-bottom: 5px;
     }
 
+    /* =========================================================
+       10. DÒNG LIÊN HỆ TÁC GIẢ (TRONG HEADER)
+       ========================================================= */
+    .brand-contact {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 6px;
+      padding: 6px 8px 6px 12px; border-radius: 12px;
+      background: linear-gradient(135deg, #f3dc9c, #d1a54c); color: #0d1b2a;
+      font-size: 12.5px; font-weight: 500; line-height: 1.4;
+      border: 1px solid #f6e3b6; box-shadow: 0 3px 14px rgba(200,162,88,0.45);
+    }
+    .brand-contact strong { font-weight: 700; }
+    .contact-phone {
+      font-size: 13px; font-weight: 700; color: #0d1b2a; text-decoration: none; white-space: nowrap;
+      font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
+    }
+    .contact-phone:hover { text-decoration: underline; }
+    .contact-copy-btn {
+      padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: #0d1b2a; color: #f6e3b6; border: 1px solid #0d1b2a;
+    }
+    .contact-copy-btn:hover { background: #162b49; }
+
     @media (max-width: 980px) {
       .study-layout, .quiz-layout, .draw-stage, .present-layout, .examples-grid { grid-template-columns: 1fr; }
       .oral-stepper { grid-template-columns: repeat(2, 1fr); }
       .examiner-grid, .score-cards-grid, .profile-stats-grid { grid-template-columns: 1fr; }
       .mobile-sidebar-toggle { display: flex; }
+      .top-header { position: static; }
       .sidebar { position: static; max-height: none; display: none; }
       .sidebar.open { display: flex; }
       .card { padding: 18px 16px; }
@@ -633,6 +656,11 @@
         <div>
           <div class="brand-title">Lý Luận Chung Về Nhà Nước &amp; Pháp Luật</div>
           <div class="brand-sub">Chuẩn Giáo Trình ĐH Luật Hà Nội · Bản quyền: <strong>© Hà Ngọc Tú</strong> · Giáo Trình 18 Bài · Bàn Vấn Đáp AI · Trắc Nghiệm 50 Câu</div>
+          <div class="brand-contact">
+            <span>📞 Mua tài liệu vấn đáp, ôn tập hoặc cần hỗ trợ học tập, liên hệ <strong>Hà Ngọc Tú</strong>:</span>
+            <a class="contact-phone" href="tel:+84327182043">+84 327 182 043</a>
+            <button id="btnCopyContactPhone" class="contact-copy-btn" type="button">📋 Sao chép số</button>
+          </div>
         </div>
       </div>
 
@@ -772,7 +800,7 @@
 
       <div class="quiz-layout">
         <div id="quizQuestionArea" class="card"></div>
-        <aside class="card" style="padding:16px; position:sticky; top:110px;">
+        <aside class="card" style="padding:16px; position:sticky; top:calc(var(--header-h, 120px) + 14px);">
           <div style="font-size:14px; font-weight:700; color:var(--navy);">Bảng điều hướng 50 câu</div>
           <div id="quizGrid" class="question-grid"></div>
           <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--text-muted);">
@@ -847,7 +875,7 @@
         <div class="analysis-block">
           <h4>1. Giải mã Barem chấm thi của Giảng viên Trường Luật</h4>
           <p>• <strong>Kiến thức lý luận nền tảng (40%):</strong> Chuẩn xác tuyệt đối về định nghĩa, thuật ngữ pháp lý, nguyên lý Mác – Lênin và giáo trình chính thống.<br>
-          • <strong>Kỹ năng phân tích &amp; Ví dụ thực định (40%):</strong> Lập luận logic, tiếp cận ở <em>trạng thái "động"</em> (giải mã vì sao tồn tại, cơ chế vận hành), kèm ví dụ trích rõ điều luật/án lệ (Điều 2, 14, 110 HP 2013; Điều 26, 74, 117 BLDS 2015; Điều 19, 76, 173, 390 BLHS 2015; Án lệ 08/2016/AL, 39/2020/AL; NQ 27/2022, NQ 35/2023).<br>
+          • <strong>Kỹ năng phân tích &amp; Ví dụ thực định (40%):</strong> Lập luận logic, tiếp cận ở <em>trạng thái "động"</em> (giải mã vì sao tồn tại, cơ chế vận hành), kèm ví dụ trích rõ điều luật/án lệ (Điều 2, 14, 110 HP 2013; Điều 26, 74, 117 BLDS 2015; Điều 19, 76, 173, 390 BLHS 2015; Án lệ 08/2016/AL, 39/2020/AL; NQ 203/2025/QH15, NQ 112/2025/UBTVQH15, NĐ 307/2025/NĐ-CP).<br>
           • <strong>Tư duy phản biện &amp; Cập nhật thời sự (20%):</strong> Nhận diện bẫy, phân biệt rạch ròi <strong>Pháp luật hiện hành (Lex lata)</strong> với <strong>Chủ trương cải cách tương lai (Lex ferenda)</strong> (VD: tinh gọn bộ máy, NQ 27-NQ/TW).</p>
         </div>
         <div class="diagram-box">
@@ -865,8 +893,8 @@
         </div>
         <div class="trap-box">
           <strong class="trap-title">⚠️ 6 Lỗi Chí Mạng Bị Trừ Điểm Nặng Trong Phòng Thi Vấn Đáp</strong>
-          <p>1. Dẫn văn bản ảo "Nghị định 307/2025" ➔ Phải dẫn <strong>NQ 1211/2016</strong> (sửa đổi bởi <strong>NQ 27/2022</strong>) và <strong>NQ 35/2023</strong>.<br>
-          2. Nhầm lẫn <em>Lex lata</em> với <em>Lex ferenda</em>: Theo Điều 110 HP 2013 hiện hành vẫn gồm 3 cấp (Tỉnh – Huyện – Xã); định hướng 2 cấp chỉ đặt ở phần <em>Quan điểm cá nhân</em>.<br>
+          <p>1. Dẫn NQ 1211/2016, NQ 27/2022, NQ 35/2023 như văn bản còn hiệu lực ➔ Căn cứ hiện hành về tiêu chuẩn ĐVHC là <strong>NQ 112/2025/UBTVQH15</strong> (hiệu lực 01/01/2026), về phân loại ĐVHC là <strong>NĐ 307/2025/NĐ-CP</strong> (27/11/2025).<br>
+          2. Nói ĐVHC hiện hành vẫn gồm 3 cấp (Tỉnh – Huyện – Xã) ➔ Sai! Theo <strong>Điều 110 HP 2013 sửa đổi bởi NQ 203/2025/QH15</strong>, ĐVHC chỉ còn <strong>2 cấp</strong> (tỉnh, thành phố trực thuộc TW; xã, phường, đặc khu); cấp huyện kết thúc hoạt động từ <strong>01/7/2025</strong>.<br>
           3. Nói Hộ gia đình, Tổ hợp tác là chủ thể độc lập của QHPL dân sự ➔ Sai! <strong>Điều 74 BLDS 2015</strong> chỉ còn <strong>Cá nhân và Pháp nhân</strong>.<br>
           4. Nói Hợp đồng hoặc Lẽ công bằng là nguồn của pháp luật ➔ Sai! Chỉ là căn cứ giải quyết vụ việc dân sự (Đ.5, 6 BLDS).<br>
           5. Nói Chế tài là biện pháp quan trọng nhất ➔ Sai! <strong>Giáo dục, thuyết phục</strong> mới là cơ bản, bền vững nhất.<br>
@@ -1099,28 +1127,32 @@
         id: "1", topicId: 1, title: "Bài 1: Đối tượng, Phương pháp nghiên cứu & Nguồn gốc của Nhà nước",
         quote: "“Nhà nước không phải là một quyền lực từ bên ngoài áp đặt vào xã hội... Nhà nước là sản phẩm của một xã hội đã phát triển đến một giai đoạn nhất định; nó là sự chứng nhận rằng xã hội đó đã bị sa vào một mối mâu thuẫn nội tại không thể giải quyết được, đã bị phân liệt thành những mặt đối kháng không thể điều hòa mà xã hội đó lại bất lực không sao xóa bỏ được.” — Ph. Ăngghen (Nguồn gốc của gia đình, của chế độ tư hữu và của nhà nước)",
         bodyHtml: `
-          <div class="section-heading">I. Đối tượng &amp; Phương pháp luận nghiên cứu ở trạng thái "động"</div>
+          <div class="section-heading">I. Đối tượng, Vị trí &amp; Hệ thống Phương pháp nghiên cứu (Chuẩn Giáo trình ĐH Luật Hà Nội)</div>
           <div class="analysis-block">
-            <h4>1. Vị trí môn học &amp; Đối tượng nghiên cứu (Chuẩn Giáo trình ĐH Luật Hà Nội)</h4>
-            <p><strong>Lý luận chung về Nhà nước và Pháp luật</strong> là khoa học pháp lý cơ sở nghiên cứu những quy luật cơ bản, phổ biến nhất về sự phát sinh, tồn tại, vận động và phát triển của nhà nước và pháp luật; bản chất, hình thức, chức năng, cơ cấu bộ máy nhà nước và hệ thống pháp luật; cũng như mối quan hệ hữu cơ giữa nhà nước, pháp luật với kinh tế, chính trị và đời sống xã hội. Môn học giữ vai trò <strong>nền tảng phương pháp luận</strong> định hướng cho toàn bộ các khoa học pháp lý chuyên ngành (Hiến pháp, Hành chính, Dân sự, Hình sự, Kinh tế, Quốc tế...).</p>
-            <p><strong>Tư duy tiếp cận ở trạng thái "động" (Legal Reasoning):</strong> Giảng viên Đại học Luật Hà Nội yêu cầu người học không chỉ liệt kê sự kiện hay học thuộc lòng mục lục giáo trình ("trạng thái tĩnh"), mà phải tiếp cận nhà nước và pháp luật ở <strong>trạng thái "động"</strong> — tức là đặt thiết chế trong sự vận động lịch sử, giải mã xung đột lợi ích và trả lời 3 câu hỏi cốt lõi: <em>Tại sao thiết chế này buộc phải ra đời? Cơ chế vận hành quyền lực thực tế ra sao? Nếu thiếu nó hoặc vận hành lệch chuẩn thì xã hội sẽ biến động như thế nào?</em></p>
+            <h4>1. Đối tượng nghiên cứu &amp; Vị trí phương pháp luận trong hệ thống khoa học pháp lý</h4>
+            <p><strong>Lý luận chung về Nhà nước và Pháp luật</strong> là khoa học pháp lý cơ sở nghiên cứu những thuộc tính cơ bản, chung nhất, bản chất, vai trò xã hội và những quy luật đặc thù của sự xuất hiện, tồn tại, vận động, phát triển của nhà nước và pháp luật. Nếu các khoa học pháp lý chuyên ngành (Luật Hiến pháp, Luật Hành chính, Luật Dân sự, Luật Hình sự...) chỉ nghiên cứu từng lát cắt bộ phận của đời sống pháp lý, thì Lý luận chung đóng vai trò <strong>cơ sở phương pháp luận</strong> xác định đặc tính đối tượng và trang bị hệ thống phạm trù nền tảng cho toàn bộ khoa học pháp lý chuyên ngành cũng như khoa học <em>Lịch sử nhà nước và pháp luật</em>, <em>Lịch sử các học thuyết chính trị – pháp lý</em>.</p>
+            <p><strong>Mối liên hệ hữu cơ với Triết học, Kinh tế chính trị học &amp; Chính trị học:</strong> Lý luận chung là sự tiếp xúc trực tiếp và cụ thể hóa các nguyên lý của <em>Chủ nghĩa duy vật biện chứng và Chủ nghĩa duy vật lịch sử</em> vào đời sống nhà nước và pháp luật; đồng thời gắn bó chặt chẽ với <em>Kinh tế chính trị học</em> (giải mã mối quan hệ giữa quan hệ sản xuất, lợi ích kinh tế với pháp luật) và <em>Chính trị học</em> (nghiên cứu quyền lực chính trị, hệ thống chính trị, mối quan hệ Đảng – Nhà nước).</p>
+            <p><strong>Luận điểm kinh điển của V.I. Lênin (Toàn tập, Tập 39, tr. 544):</strong> <em>“Vấn đề nhà nước là một vấn đề rất cơ bản, rất mấu chốt trong toàn bộ chính trị, đến nỗi không những trong thời đại giông tố và cách mạng... mà ngay cả trong các thời đại yên tĩnh nhất, khi bàn đến bất cứ vấn đề kinh tế hay chính trị nào bao giờ các đồng chí cũng vấp phải câu hỏi này: nhà nước là gì, bản chất của nó là gì, vai trò của nó và thái độ của Đảng ta đối với nhà nước như thế nào...”</em></p>
           </div>
           <div class="analysis-block" style="border-left-color:var(--gold);">
-            <h4>2. Hệ thống phương pháp nghiên cứu khoa học</h4>
-            <p>• <strong>Cơ sở phương pháp luận chung:</strong> Chủ nghĩa duy vật biện chứng và Chủ nghĩa duy vật lịch sử của Chủ nghĩa Mác – Lênin (xuất phát từ tính thứ nhất — tồn tại vật chất, cơ sở hạ tầng kinh tế để giải thích kiến trúc thượng tầng nhà nước và pháp luật; xem xét sự vật trong mối liên hệ phổ biến và vận động không ngừng).<br>
-            • <strong>Các phương pháp nghiên cứu cụ thể:</strong> Phương pháp phân tích – tổng hợp; Phương pháp hệ thống – cấu trúc; Phương pháp lịch sử cụ thể; Phương pháp so sánh luật học (đối chiếu các mô hình chính thể, cấu trúc, truyền thống Civil Law và Common Law); Phương pháp xã hội học pháp luật và điều tra thực tiễn.</p>
+            <h4>2. Kết hợp Phương pháp luận chung với 05 Phương pháp nghiên cứu đặc thù</h4>
+            <p>• <strong>Phương pháp trừu tượng khoa học (Phương pháp đặc thù quan trọng nhất):</strong> Gạt bỏ những yếu tố có tính hình thức bề ngoài, ngẫu nhiên, thoáng qua, bất ổn định của các hiện tượng nhà nước và pháp luật để đi đến cái chung mang tính tất yếu, bản chất và quy luật; từ đó khái quát hóa thành hệ thống khái niệm, phạm trù lý luận tổng quát.<br>
+            • <strong>Nghiên cứu trong trạng thái "động" (khắc phục trạng thái "tĩnh"):</strong> Không chỉ nghiên cứu nhà nước và pháp luật trên các trang công báo, văn bản thực định tĩnh tại, mà phải đặt chúng trong hành động thực tiễn — từ quá trình thực hiện quyền lực nhà nước, sáng tạo pháp luật đến bảo vệ và áp dụng pháp luật; coi thực tiễn là tiêu chuẩn tối cao kiểm nghiệm chân lý.<br>
+            • <strong>Phương pháp lịch sử cụ thể:</strong> Đặt nhận thức trong điều kiện kinh tế – xã hội, tương quan lực lượng giai cấp của từng giai đoạn lịch sử cụ thể; chống bệnh giáo điều, rập khuôn, máy móc.<br>
+            • <strong>Phương pháp hệ thống &amp; Phương pháp so sánh luật học:</strong> Đặt nhà nước và pháp luật trong chỉnh thể đa tầng bậc và trong tương tác với kinh tế, chính trị, đạo đức, tập quán, tôn giáo; đối chiếu các kiểu, hình thức nhà nước và truyền thống pháp luật (Civil Law, Common Law...) để tìm ra điểm đồng nhất, dị biệt và quy luật vận động.<br>
+            • <strong>Lập trường nghiên cứu &amp; Vận dụng của Hồ Chí Minh:</strong> Đứng trên lập trường khoa học của giai cấp công nhân và nhân dân lao động; vận dụng sáng tạo nguyên lý Mác – Lênin vào hoàn cảnh nước thuộc địa nửa phong kiến và đấu tranh phản bác các quan điểm duy tâm, phản khoa học.</p>
           </div>
 
           <div class="section-heading">II. Khái quát 05 học thuyết phi Mác-xít &amp; Các học thuyết tư sản hiện đại</div>
           <div class="analysis-block">
             <h4>Bản chất duy tâm và hạn chế chung của các học thuyết trước Mác</h4>
-            <p>Trước khi chủ nghĩa Mác – Lênin ra đời vào những năm 40 của thế kỷ XIX, nhiều nhà tư tưởng đã lý giải sự xuất hiện của nhà nước theo các lập trường khác nhau. Dù chứa đựng một số hạt nhân hợp lý nhất định, nhìn chung các học thuyết này đều <strong>duy tâm hoặc phi lịch sử</strong>, tách rời sự ra đời của nhà nước khỏi điều kiện vật chất kinh tế và đấu tranh giai cấp, từ đó vô tình hay hữu ý che giấu bản chất giai cấp thực sự của nhà nước.</p>
+            <p>Trước khi chủ nghĩa Mác – Lênin ra đời vào những năm 40 của thế kỷ XIX, nhiều nhà tư tưởng đã lý giải sự xuất hiện của nhà nước theo các lập trường khác nhau. Tuy chứa đựng một số hạt nhân hợp lý nhất định, nhìn chung các học thuyết này đều <strong>duy tâm hoặc phi lịch sử</strong>, tách rời sự ra đời của nhà nước khỏi điều kiện vật chất kinh tế và đấu tranh giai cấp, vô tình hay hữu ý che giấu bản chất giai cấp thực sự của nhà nước.</p>
           </div>
           <div class="table-wrap">
             <table class="acad-table">
               <thead><tr><th>Học thuyết</th><th>Luận điểm cốt lõi &amp; Đại biểu</th><th>Hạt nhân hợp lý</th><th>Hạn chế căn bản</th></tr></thead>
               <tbody>
-                <tr><td>1. Thuyết Thần học</td><td>Thượng đế sáng tạo ra trật tự vũ trụ và nhà nước; nhà vua là "Thiên tử" thay trời hành đạo, quyền lực nhà nước vĩnh cửu, bất khả xâm phạm.</td><td>Lý giải sức mạnh uy quyền tinh thần và sự phục tùng thời cổ – trung đại.</td><td>Duy tâm tuyệt đối, thần bí hóa quyền lực nhằm phục vụ giai cấp bóc lột, tước bỏ quyền phản kháng của nhân dân.</td></tr>
+                <tr><td>1. Thuyết Thần học</td><td>Thượng đế sáng tạo ra trật tự vũ trụ và nhà nước; nhà vua là "Thiên tử" thay trời hành đạo, quyền lực nhà nước vĩnh cửu, bất khả xâm phạm (T. Aquinas, Nho giáo thần quyền).</td><td>Lý giải sức mạnh uy quyền tinh thần và sự phục tùng thời cổ – trung đại.</td><td>Duy tâm tuyệt đối, thần bí hóa quyền lực nhằm phục vụ giai cấp bóc lột, tước bỏ quyền phản kháng của nhân dân.</td></tr>
                 <tr><td>2. Thuyết Gia trưởng</td><td>Nhà nước phát triển tự nhiên từ gia đình và quyền gia trưởng mở rộng thành dòng họ, bộ lạc (Aristotle, R. Filmer).</td><td>Nhận diện được vai trò tế bào cộng đồng huyết thống ban đầu trong lịch sử.</td><td>Đồng nhất quyền lực chính trị công cộng mang tính giai cấp với quyền gia trưởng trong gia đình.</td></tr>
                 <tr><td>3. Thuyết Sinh học (Hữu cơ)</td><td>Coi nhà nước như một cơ thể sinh vật sống (H. Spencer), có đầu não chỉ huy và các cơ quan chấp hành tuân theo quy luật sinh tồn.</td><td>Gợi mở tính chỉnh thể, sự phân công và phối hợp nhịp nhàng giữa các cơ quan.</td><td>Đồng nhất quy luật xã hội – giai cấp với quy luật sinh học tự nhiên, biện minh cho sự bất bình đẳng xã hội.</td></tr>
                 <tr><td>4. Thuyết Bạo lực</td><td>Nhà nước xuất hiện trực tiếp từ bạo lực giữa các thị tộc; thị tộc chiến thắng lập ra bộ máy nô dịch thị tộc chiến bại (E. Dühring, L. Gumplowicz).</td><td>Nhận diện yếu tố cưỡng chế bạo lực trong quá trình thiết lập nhà nước.</td><td>Coi bạo lực là nguyên nhân gốc rễ duy nhất, bỏ qua nguyên nhân kinh tế sâu xa (tư hữu).</td></tr>
@@ -1130,12 +1162,12 @@
           </div>
 
           <div class="analysis-block" style="border-left-color:var(--navy);">
-            <h4>Mở rộng: Các học thuyết tư sản hiện đại về Nhà nước &amp; Pháp luật (Chương I Giáo trình ĐHLHN)</h4>
-            <p>• <strong>Về Nhà nước:</strong> Lý thuyết <em>"Nhà nước là người gác đêm"</em> (chỉ bảo vệ tư hữu, không can thiệp kinh tế) đối lập với lý thuyết <em>"Nhà nước phúc lợi chung"</em> sau Thế chiến II (cho rằng nhà nước điều tiết kinh tế – xã hội để phục vụ mọi tầng lớp, thực chất nhằm xoa dịu xung đột và che giấu bản chất tư sản).<br>
-            • <strong>Về Pháp luật (03 trường phái hiện đại):</strong> (1) <em>Trường phái Quy phạm học</em> (Hans Kelsen — coi hiệu lực pháp luật nằm trong hệ thống quy phạm hình thức xuất phát từ "quy phạm gốc", tách rời đời sống kinh tế – xã hội); (2) <em>Trường phái Xã hội học pháp luật</em> (đối lập "luật trong sách" với "pháp luật sống", đề cao quyền tự do sáng tạo pháp luật của thẩm phán); (3) <em>Trường phái Tâm lý học pháp luật</em> (L. Petrazitki — cho rằng pháp luật nảy sinh từ cảm xúc tâm lý con người, chia thành <em>cảm xúc pháp luật thực định</em> và <em>cảm xúc pháp luật linh cảm</em>).</p>
+            <h4>Mở rộng: Các học thuyết tư sản hiện đại về Nhà nước &amp; Pháp luật (Chương I Giáo trình)</h4>
+            <p>• <strong>Về Nhà nước:</strong> Lý thuyết <em>"Nhà nước là người gác đêm"</em> (thế kỷ XIX — nhà nước chỉ giữ trật tự và bảo vệ tư hữu, không can thiệp kinh tế) đối lập với lý thuyết <em>"Nhà nước phúc lợi chung"</em> sau Thế chiến II (cho rằng nhà nước điều tiết kinh tế – xã hội để phục vụ mọi tầng lớp, thực chất nhằm xoa dịu xung đột giai cấp và che giấu bản chất tư sản). Ngoài ra còn <em>Thuyết tâm lý</em> (L. Petrazitki — nhà nước nảy sinh do nhu cầu tâm lý con người nguyên thủy muốn phụ thuộc thủ lĩnh, giáo sĩ) và quan niệm phi khoa học <em>"Nhà nước siêu trái đất"</em>.<br>
+            • <strong>Về Pháp luật (03 trường phái hiện đại):</strong> (1) <em>Trường phái Quy phạm học</em> (Hans Kelsen — coi hiệu lực pháp luật nằm trong hệ thống quy phạm hình thức xuất phát từ "quy phạm gốc", tách rời đời sống kinh tế – xã hội); (2) <em>Trường phái Xã hội học pháp luật</em> (đối lập "luật trong sách" với "pháp luật sống", đề cao quyền tự do sáng tạo pháp luật của thẩm phán); (3) <em>Trường phái Tâm lý học pháp luật</em> (L. Petrazitki — coi pháp luật nảy sinh từ cảm xúc tâm lý con người, chia thành <em>cảm xúc pháp luật thực định</em> và <em>cảm xúc pháp luật linh cảm</em>).</p>
           </div>
 
-          <div class="section-heading">III. Học thuyết Mác – Lênin về nguồn gốc Nhà nước (Đầy đủ 4 tầng lý luận)</div>
+          <div class="section-heading">III. Học thuyết Mác – Lênin về nguồn gốc Nhà nước (Phân tích sâu 4 tầng)</div>
           <div class="analysis-block">
             <h4>1. Chế độ Cộng sản nguyên thủy &amp; Tổ chức Thị tộc (Thời kỳ chưa có Nhà nước)</h4>
             <p>• <strong>Cơ sở kinh tế:</strong> Trình độ lực lượng sản xuất cực thấp, công cụ bằng đá thô sơ buộc con người phải lao động chung và hưởng thụ bình quân trên nền tảng <strong>chế độ công hữu</strong> về tư liệu sản xuất, chưa có sản phẩm dư thừa thường xuyên.<br>
@@ -1171,9 +1203,9 @@
             </table>
           </div>
           <div class="analysis-block">
-            <h4>3. Quy luật tự tiêu vong (Die out) &amp; Sự vận dụng sáng tạo của Hồ Chí Minh</h4>
+            <h4>3. Quy luật tự tiêu vong (Die out) &amp; Mối quan hệ Nhà nước – Xã hội (Câu 1/61c)</h4>
             <p>• <strong>Quy luật tự tiêu vong:</strong> Theo phép biện chứng duy vật, nhà nước có điểm khởi đầu lịch sử thì tất yếu có điểm kết thúc lịch sử. Khi tiến tới xã hội cộng sản chủ nghĩa — nơi tư hữu và giai cấp bị xóa bỏ triệt để, năng lực tự quản xã hội đạt đỉnh cao — nhà nước không bị "xóa bỏ" bằng mệnh lệnh cơ học mà sẽ <strong>tự tiêu vong</strong>, chuyển hóa thành cơ quan tự quản xã hội.<br>
-            • <strong>Vận dụng tại Việt Nam (Trang 28 Giáo trình ĐHLHN):</strong> Trong <em>Bản án chế độ thực dân Pháp</em>, <em>Đường Kách mệnh</em> và <em>Luận cương chính trị</em>, Chủ tịch Hồ Chí Minh và Đảng ta đã vạch trần bản chất bóc lột của "nhà nước bảo hộ" thực dân – phong kiến, khẳng định con đường cách mạng vô sản thiết lập nhà nước kiểu mới của nhân dân lao động.</p>
+            • <strong>Ý nghĩa nhận thức mối quan hệ Nhà nước – Xã hội (Câu 1 đề cương):</strong> Dựa trên nguyên lý cơ sở hạ tầng quyết định kiến trúc thượng tầng, xã hội có trước và quyết định sự tồn tại, biến đổi của nhà nước; ngược lại nhà nước có tính độc lập tương đối tác động mạnh mẽ trở lại xã hội. Nhận thức đúng giúp: (1) Định vị đúng vai trò phục vụ của nhà nước, tránh biến nhà nước thành "ông chủ" đứng trên xã hội; (2) Phòng tránh 2 thái cực sai lầm: <em>nhà nước toàn trị duy ý chí</em> can thiệp thô bạo mọi ngóc ngách đời sống hoặc <em>nhà nước buông lỏng, vô chính phủ</em>; (3) Mở rộng không gian giám sát xã hội của nhân dân, báo chí, MTTQ đối với quyền lực công.</p>
           </div>
         `,
         examples: {
@@ -1188,6 +1220,7 @@
           conclusion: "<strong>Kết luận:</strong> Tiến bộ vì phủ nhận thần quyền vua chúa, đề cao chủ quyền nhân dân và quyền tự nhiên; nhưng chưa khoa học triệt để vì vẫn duy tâm (coi nhà nước là sản phẩm thỏa thuận chủ quan), bỏ qua nguyên nhân kinh tế (tư hữu) và bản chất giai cấp."
         },
         quickCheck: [
+          { q: "Phương pháp nghiên cứu đặc thù quan trọng nhất của Lý luận chung về Nhà nước và Pháp luật là:", options: ["Phương pháp trừu tượng khoa học", "Phương pháp thực nghiệm hóa học", "Phương pháp phân tâm học"], answer: 0, explain: "Phương pháp trừu tượng khoa học gạt bỏ cái ngẫu nhiên bề ngoài để khái quát bản chất, quy luật và phạm trù." },
           { q: "Lần phân công lao động xã hội lớn thứ hai trong lịch sử nhân loại là:", options: ["Chăn nuôi tách khỏi trồng trọt", "Thủ công nghiệp tách khỏi nông nghiệp", "Thương nghiệp phát triển thành ngành độc lập"], answer: 1, explain: "Lần 1: Chăn nuôi tách trồng trọt; Lần 2: Thủ công tách nông nghiệp; Lần 3: Thương nghiệp xuất hiện." },
           { q: "Theo học thuyết Mác – Lênin, tiền đề kinh tế sâu xa dẫn tới sự ra đời của nhà nước là:", options: ["Chế độ tư hữu xuất hiện", "Chiến tranh giữa các bộ lạc", "Sự ra đời của tôn giáo"], answer: 0, explain: "Ba lần phân công LĐXH tạo sản phẩm dư thừa, làm xuất hiện chế độ tư hữu — tiền đề kinh tế sâu xa." }
         ]
@@ -1202,16 +1235,21 @@
             <p>Khác với quyền lực tự quản thời thị tộc hòa lẫn trong cộng đồng, quyền lực nhà nước tách rời và đứng lên trên xã hội, mang bản chất chính trị – giai cấp, do một lớp người chuyên tách khỏi lao động sản xuất vật chất trực tiếp đảm nhiệm. Đặc biệt, quyền lực này được hậu thuẫn bởi <strong>bộ máy cưỡng chế vật chất chuyên biệt</strong> (quân đội, cảnh sát, tòa án, nhà tù) có khả năng áp đặt ý chí đơn phương, mệnh lệnh – phục tùng lên toàn bộ xã hội.</p>
           </div>
           <div class="analysis-block">
-            <h4>2. Phân chia lãnh thổ thành đơn vị hành chính và quản lý dân cư theo lãnh thổ</h4>
-            <p>Nhà nước xóa bỏ cách tập hợp theo huyết thống khép kín của thị tộc để phân chia lãnh thổ thành các đơn vị hành chính (tỉnh, huyện, xã...) và quản lý toàn bộ dân cư sinh sống trên đó không phân biệt dòng tộc, tôn giáo, nghề nghiệp. Từ đặc trưng này hình thành chế định pháp lý đặc thù là <strong>Quốc tịch</strong> — xác lập mối liên hệ pháp lý bền vững giữa cá nhân với Nhà nước.</p>
+            <h4>2. Phân chia lãnh thổ thành đơn vị hành chính và quản lý dân cư theo lãnh thổ (Câu 2/61c)</h4>
+            <p>Nhà nước xóa bỏ cách tập hợp theo huyết thống khép kín của thị tộc để phân chia lãnh thổ thành các đơn vị hành chính và quản lý toàn bộ dân cư sinh sống trên đó không phân biệt dòng tộc, tôn giáo, nghề nghiệp. Từ đặc trưng này hình thành chế định pháp lý đặc thù là <strong>Quốc tịch</strong> — xác lập mối liên hệ pháp lý bền vững giữa cá nhân với Nhà nước.</p>
+            <p><strong>Hệ thống tiêu chí phân định ĐVHC &amp; Cập nhật thực định Việt Nam (2025–2026):</strong><br>
+            • <em>Khung tiêu chí hiện hành:</em> Tiêu chuẩn ĐVHC theo <strong>NQ 112/2025/UBTVQH15</strong> (hiệu lực 01/01/2026, thay NQ 1211/2016 và NQ 27/2022); phân loại ĐVHC theo <strong>NĐ 307/2025/NĐ-CP</strong> (27/11/2025, chấm điểm tối đa 100); NQ 76/2025/UBTVQH15 là căn cứ của đợt sắp xếp năm 2025 (NQ 35/2023 hết hiệu lực từ 15/4/2025). Phân định ĐVHC dựa trên 04 nhóm tiêu chí: (1) Quy mô dân số (có tính dân số quy đổi); (2) Diện tích tự nhiên; (3) Trình độ phát triển kinh tế – xã hội, cơ cấu đô thị – nông thôn; (4) Các yếu tố đặc thù (biên giới, hải đảo, an ninh quốc phòng, di sản văn hóa).<br>
+            • <em>Cập nhật cải cách bộ máy (2025–2026):</em> Theo <strong>Nghị quyết 203/2025/QH15</strong> sửa đổi Điều 110 Hiến pháp 2013, <strong>Nghị quyết 202/2025/QH15</strong> và <strong>Luật Tổ chức chính quyền địa phương số 72/2025/QH15</strong> (kết thúc hoạt động cấp huyện từ 01/7/2025), đơn vị hành chính của Việt Nam được tổ chức theo mô hình <strong>02 cấp</strong> gồm: <em>cấp tỉnh</em> (34 đơn vị: 28 tỉnh và 6 thành phố trực thuộc trung ương) và <em>cấp xã</em> (xã, phường, đặc khu trực thuộc cấp tỉnh), cùng đơn vị hành chính – kinh tế đặc biệt do Quốc hội thành lập.</p>
           </div>
           <div class="analysis-block">
-            <h4>3. Nắm giữ và thực thi Chủ quyền quốc gia</h4>
-            <p>Chủ quyền quốc gia là thuộc tính chính trị – pháp lý độc tôn, gồm hai phương diện: <strong>tối cao trong đối nội</strong> (quyết định mọi chính sách, ban hành quy định pháp lý bắt buộc chung trong phạm vi toàn lãnh thổ) và <strong>độc lập, tự quyết, đại diện hợp pháp duy nhất trong đối ngoại</strong> (ký kết điều ước quốc tế, gia nhập LHQ, bảo vệ toàn vẹn lãnh thổ).</p>
+            <h4>3. Nắm giữ và thực thi Chủ quyền quốc gia (Câu 3/61c)</h4>
+            <p>Chủ quyền quốc gia là thuộc tính chính trị – pháp lý độc tôn, mang tính tối cao, độc lập, trọn vẹn và thống nhất, gồm hai phương diện:<br>
+            • <strong>Tối cao trong đối nội:</strong> Nhà nước có toàn quyền quyết định mọi chính sách kinh tế, chính trị, văn hóa; ban hành và bảo đảm thi hành pháp luật bắt buộc chung trong phạm vi toàn lãnh thổ mà không phụ thuộc vào bất kỳ thế lực bên ngoài nào.<br>
+            • <strong>Độc lập, tự quyết, bình đẳng trong đối ngoại:</strong> Toàn quyền hoạch định đường lối đối ngoại, ký kết điều ước quốc tế, gia nhập các tổ chức quốc tế và bảo vệ toàn vẹn lãnh thổ trên cơ sở tôn trọng các nguyên tắc cơ bản của Hiến chương Liên hợp quốc.</p>
           </div>
           <div class="analysis-block">
             <h4>4. Ban hành pháp luật và quản lý xã hội bằng pháp luật</h4>
-            <p>Chỉ Nhà nước mới có độc quyền đặt ra hoặc thừa nhận các quy tắc xử sự bắt buộc chung trên toàn lãnh thổ và bảo đảm thực hiện bằng sức mạnh công quyền kết hợp giáo dục, thuyết phục. Đồng thời, trong nhà nước hiện đại, chính Nhà nước cũng phải tự ràng buộc mình trong khuôn khổ pháp luật.</p>
+            <p>Chỉ Nhà nước mới có độc quyền đặt ra hoặc thừa nhận các quy tắc xử sự bắt buộc chung trên toàn lãnh thổ và bảo đảm thực hiện bằng sức mạnh công quyền kết hợp giáo dục, thuyết phục. Đồng thời, trong nhà nước pháp quyền hiện đại, chính Nhà nước cũng phải tự ràng buộc mình trong khuôn khổ Hiến pháp và pháp luật.</p>
           </div>
           <div class="analysis-block">
             <h4>5. Quy định, thu thuế bắt buộc và độc quyền phát hành tiền tệ</h4>
@@ -1245,23 +1283,24 @@
           </div>
         `,
         examples: {
-          legal: "Theo <strong>Điều 1 Hiến pháp 2013</strong>, nước CHXHCN Việt Nam là một nước độc lập, có chủ quyền, thống nhất và toàn vẹn lãnh thổ. Chỉ Cơ quan điều tra, Viện kiểm sát, Tòa án nhân danh Nhà nước mới có quyền bắt tạm giam, xét xử, tước quyền tự do của công dân.",
+          legal: "Theo <strong>Điều 1 Hiến pháp 2013</strong>, nước CHXHCN Việt Nam là một nước độc lập, có chủ quyền, thống nhất và toàn vẹn lãnh thổ. Theo <strong>Nghị quyết 203/2025/QH15</strong>, <strong>Nghị quyết 202/2025/QH15</strong> và <strong>Luật Tổ chức chính quyền địa phương 72/2025/QH15</strong>, Việt Nam tinh gọn từ 63 xuống còn 34 đơn vị hành chính cấp tỉnh và vận hành mô hình chính quyền địa phương 02 cấp (cấp tỉnh và cấp xã).",
           student: "Đoàn Thanh niên hay Hội Sinh viên thu đoàn phí/hội phí dựa trên sự tự nguyện của thành viên và chỉ có thể khai trừ hội viên, tuyệt đối không có quyền cưỡng chế thu thuế hay phạt tù như Nhà nước."
         },
-        trap: "<strong>Bẫy vấn đáp:</strong> Không được đồng nhất 'Nhà nước' với 'Quốc gia' (VD: không nói 'Nhà nước Việt Nam rộng 331.000 km²' mà phải nói 'Quốc gia Việt Nam'). <strong>Cập nhật ĐVHC (Câu 2/61c):</strong> Tuyệt đối không dẫn văn bản ảo 'Nghị định 307/2025'; căn cứ chuẩn là <strong>Điều 110 HP 2013</strong>, <strong>NQ 1211/2016/UBTVQH13</strong> (sửa đổi bởi <strong>NQ 27/2022/UBTVQH15</strong>), <strong>NQ 35/2023/UBTVQH15</strong> và <strong>NQ 76/2025/UBTVQH15 (15/4/2025)</strong>.",
+        trap: "<strong>Bẫy vấn đáp:</strong> (1) Không được đồng nhất 'Nhà nước' với 'Quốc gia' (VD: không nói 'Nhà nước Việt Nam rộng 331.000 km²' mà phải nói 'Quốc gia Việt Nam'). (2) Khi trả lời về phân định ĐVHC cần nêu căn cứ hiện hành: tiêu chuẩn ĐVHC theo <strong>NQ 112/2025/UBTVQH15</strong>, phân loại ĐVHC theo <strong>NĐ 307/2025/NĐ-CP</strong>, kết hợp mô hình 02 cấp (34 ĐVHC cấp tỉnh và cấp xã) theo <strong>NQ 202/2025/QH15, NQ 203/2025/QH15 &amp; Luật 72/2025/QH15</strong>. Không dẫn NQ 1211/2016, NQ 35/2023 như văn bản còn hiệu lực và không nói 'vẫn 3 cấp Tỉnh – Huyện – Xã'.",
         thinking: {
-          question: "Tại sao nói việc phân chia lãnh thổ thành các đơn vị hành chính lại có tác động trực tiếp đến hiệu quả quản trị quốc gia?",
-          hint1: "Hãy liên hệ thực tiễn sắp xếp đơn vị hành chính ở Việt Nam theo NQ 1211/2016 (sửa đổi bởi NQ 27/2022), NQ 35/2023 và NQ 76/2025.",
-          hint2: "Nếu đơn vị hành chính quá nhỏ lẻ, manh mún sẽ gây ra hệ quả gì cho ngân sách và bộ máy?",
-          conclusion: "<strong>Kết luận:</strong> Phân chia ĐVHC hợp lý giúp tinh gọn bộ máy, giảm chi thường xuyên ngân sách, mở rộng không gian quy hoạch phát triển KT-XH và nâng cao chất lượng phục vụ người dân."
+          question: "Tại sao việc tinh gọn đơn vị hành chính theo mô hình 02 cấp (cấp tỉnh và cấp xã) lại có tác động trực tiếp đến hiệu lực, hiệu quả quản trị quốc gia?",
+          hint1: "Hãy xét đến số lượng tầng nấc trung gian giữa tỉnh và cơ sở trước đây.",
+          hint2: "Nếu bộ máy quá nhiều tầng nấc trung gian sẽ gây ra hệ quả gì cho ngân sách và tốc độ giải quyết thủ tục cho người dân?",
+          conclusion: "<strong>Kết luận:</strong> Giảm tầng nấc trung gian giúp tinh gọn biên chế, tiết kiệm chi thường xuyên ngân sách, mở rộng không gian quy hoạch phát triển kinh tế – xã hội và đưa chính quyền cấp xã sát dân, phục vụ nhân dân nhanh chóng hơn."
         },
         quickCheck: [
-          { q: "Chế định pháp lý nào xuất hiện trực tiếp từ đặc trưng quản lý dân cư theo lãnh thổ của Nhà nước?", options: ["Chế định Quốc tịch", "Chế định Thừa kế", "Chế định Hợp đồng"], answer: 0, explain: "Quản lý dân cư theo lãnh thổ xác lập mối quan hệ pháp lý công dân – nhà nước thông qua Quốc tịch." },
-          { q: "Theo luật quốc tế, Quốc gia được cấu thành từ mấy yếu tố bắt buộc?", options: ["2 yếu tố", "3 yếu tố", "4 yếu tố"], answer: 2, explain: "4 yếu tố: Lãnh thổ xác định, dân cư ổn định, chính phủ có chủ quyền, năng lực quan hệ quốc tế." }
+          { q: "Chế định pháp lý nào xuất hiện trực tiếp từ đặc trưng quản lý dân cư theo lãnh thổ của Nhà nước?", options: ["Chế định Quốc tịch", "Chế định Thừa kế", "Chế định Hợp đồng"], answer: 0, explain: "Quản lý dân cư theo lãnh thổ xác lập mối liên hệ pháp lý công dân – nhà nước thông qua Quốc tịch." },
+          { q: "Theo luật quốc tế, Quốc gia được cấu thành từ mấy yếu tố bắt buộc?", options: ["2 yếu tố", "3 yếu tố", "4 yếu tố"], answer: 2, explain: "4 yếu tố: Lãnh thổ xác định, dân cư ổn định, chính phủ có chủ quyền, năng lực quan hệ quốc tế." },
+          { q: "Theo Nghị quyết 202/2025/QH15 và Luật 72/2025/QH15, đơn vị hành chính Việt Nam hiện tổ chức theo mô hình mấy cấp?", options: ["03 cấp (Tỉnh – Huyện – Xã)", "02 cấp (Cấp tỉnh gồm 34 đơn vị và Cấp xã)", "04 cấp"], answer: 1, explain: "Từ năm 2025, đơn vị hành chính Việt Nam tinh gọn theo mô hình 02 cấp: cấp tỉnh (34 đơn vị) và cấp xã." }
         ]
       },
       {
-        id: "3", topicId: 1, title: "Bài 3: Kiểu Nhà nước & Quy luật thay thế các kiểu Nhà nước",
+        id: "3", topicId: 1, title: "Bài 3: Kiểu Nhà nước, Bộ máy – Pháp luật Tư sản & Quy luật thay thế các kiểu Nhà nước",
         quote: "Kiểu nhà nước là tổng thể những dấu hiệu (đặc điểm) cơ bản, đặc thù của nhà nước, thể hiện bản chất giai cấp, vai trò xã hội và những điều kiện phát sinh, tồn tại, phát triển của nhà nước trong một hình thái kinh tế – xã hội nhất định.",
         bodyHtml: `
           <div class="section-heading">I. Cơ sở phân chia &amp; Bảng đối chiếu 04 kiểu Nhà nước trong lịch sử</div>
@@ -1273,14 +1312,28 @@
             <table class="acad-table">
               <thead><tr><th>Kiểu Nhà nước</th><th>Cơ sở kinh tế</th><th>Giai cấp thống trị / Bị trị</th><th>Đặc trưng bản chất &amp; Bộ máy</th></tr></thead>
               <tbody>
-                <tr><td>1. Nhà nước Chủ nô</td><td>Sở hữu tuyệt đối của chủ nô đối với TLSX và bản thân người nô lệ.</td><td>Chủ nô ⚔️ Nô lệ (bị coi là "công cụ biết nói").</td><td>Bóc lột tàn bạo, công khai trực diện nhất; bộ máy mang nặng tính quân sự – cảnh sát, pháp luật bảo vệ đặc quyền chủ nô.</td></tr>
+                <tr><td>1. Nhà nước Chủ nô</td><td>Sở hữu tuyệt đối của chủ nô đối với TLSX và bản thân người nô lệ.</td><td>Chủ nô ⚔️ Nô lệ (bị coi là "công cụ biết nói").</td><td>Bóc lột tàn bạo, công khai trực diện nhất; bộ máy mang nặng tính quân sự – cảnh sát, pháp luật bảo vệ đặc quyền chủ nô (Ai Cập, Lưỡng Hà, Ấn Độ, Trung Quốc cổ đại; Aten, Sparta, La Mã cổ đại).</td></tr>
                 <tr><td>2. Nhà nước Phong kiến</td><td>Sở hữu của địa chủ, phong kiến về ruộng đất; chế độ tô thuế nặng nề.</td><td>Địa chủ, quý tộc ⚔️ Nông dân (nông nô).</td><td>Chuyên chế, phân chia đẳng cấp khắt khe, gắn chặt thần quyền tôn giáo ("Thiên tử").</td></tr>
                 <tr><td>3. Nhà nước Tư sản</td><td>Sở hữu tư nhân TBCN về TLSX và bóc lột giá trị thặng dư.</td><td>Giai cấp tư sản ⚔️ Giai cấp vô sản.</td><td>Bước tiến lớn về dân chủ hình thức, pháp quyền, quyền công dân, bầu cử phổ thông nhưng vẫn bảo vệ sở hữu tư bản.</td></tr>
                 <tr><td>4. Nhà nước XHCN</td><td>Công hữu về các TLSX chủ yếu, phát triển kinh tế nhiều thành phần định hướng XHCN.</td><td>Giai cấp công nhân liên minh nông dân, trí thức đại diện cho toàn thể nhân dân.</td><td>Kiểu nhà nước mới về chất và cuối cùng trong lịch sử, tính xã hội mở rộng nhất, tiến tới tự tiêu vong.</td></tr>
               </tbody>
             </table>
           </div>
-          <div class="section-heading">II. Quy luật thay thế tất yếu giữa các kiểu Nhà nước</div>
+
+          <div class="section-heading">II. Giải phẫu sâu Bộ máy &amp; Pháp luật Tư sản (Chương VII – VIII Giáo trình ĐH Luật Hà Nội)</div>
+          <div class="analysis-block" style="border-left-color:var(--navy);">
+            <h4>1. Cơ cấu bộ máy cưỡng chế &amp; hành chính trong Nhà nước Tư sản</h4>
+            <p>• <strong>Quân đội &amp; Cảnh sát:</strong> Quân đội phục vụ chính sách "thế mạnh" trong đối ngoại và đàn áp xung đột trong nước; Cảnh sát là lực lượng vũ trang đặc biệt được tổ chức chuyên nghiệp (cảnh sát chính trị, cảnh sát hình sự...) đặt dưới sự quản lý tập trung của trung ương để bảo vệ trật tự an ninh công cộng và chế độ sở hữu tư nhân.<br>
+            • <strong>Bộ máy hành chính &amp; "Đạo quân quan lại":</strong> V.I. Lênin đã vạch rõ (<em>Toàn tập, Tập 34, tr. 371</em>): <em>“Toàn bộ lịch sử của các quốc gia theo chế độ đại nghị tư sản và trong một chừng mực rất lớn, cả của các quốc gia tư sản lập hiến cũng như vậy, đã chứng minh rằng những sự thay đổi bộ trưởng chẳng quan trọng mấy vì công tác thực tế về quản lý đều mặc cho đạo quân quan lại khổng lồ.”</em></p>
+          </div>
+          <div class="analysis-block" style="border-left-color:var(--gold);">
+            <h4>2. Bản chất giai cấp ẩn sau các chế định tiến bộ của Pháp luật Tư sản</h4>
+            <p>• <strong>Chế định sở hữu tư nhân:</strong> Tuyên bố quyền sở hữu là "thiêng liêng và bất khả xâm phạm", thực chất bảo vệ sự tích tụ tư bản khổng lồ (ngay cả trong hình thức <em>"nền dân chủ cổ phiếu"</em>, quyền chi phối vẫn thuộc về cổ đông lớn).<br>
+            • <strong>Chế định hợp đồng:</strong> Được coi là chế định hoàn thiện nhất, ít màu sắc chính trị nhất, xây dựng trên nguyên tắc <em>tự do, bình đẳng về hình thức</em> giữa người mua và người bán sức lao động nhằm phục vụ lưu thông hàng hóa và cạnh tranh tự do tư bản chủ nghĩa.<br>
+            • <strong>Phân tích kinh điển của V.I. Lênin (Toàn tập, Tập 37, tr. 315, 356):</strong> Khi giai cấp chưa bị xóa bỏ, trước mọi khẩu hiệu tự do, bình đẳng đều phải đặt câu hỏi: <em>“Tự do cho giai cấp nào? Nhằm mục đích gì? Bình đẳng của giai cấp nào đối với giai cấp nào và trong quan hệ nào?”</em></p>
+          </div>
+
+          <div class="section-heading">III. Quy luật thay thế tất yếu giữa các kiểu Nhà nước</div>
           <div class="analysis-block">
             <h4>Tính tất yếu của Cách mạng xã hội &amp; Trường hợp đặc thù "bỏ qua"</h4>
             <p>• <strong>Cơ chế thay thế:</strong> Sự thay thế kiểu nhà nước cũ bằng kiểu nhà nước mới tiến bộ hơn là <strong>quy luật khách quan</strong> bắt nguồn từ mâu thuẫn giữa lực lượng sản xuất mới phát triển với quan hệ sản xuất cũ lỗi thời, được thực hiện thông qua <strong>cách mạng xã hội</strong>.<br>
@@ -1291,7 +1344,7 @@
           legal: "Người <strong>Giéc-manh</strong> sau khi lật đổ Tây La Mã đã bỏ qua kiểu nhà nước chủ nô, tiến thẳng lên <strong>Nhà nước phong kiến</strong>. <strong>Hoa Kỳ</strong> bỏ qua kiểu nhà nước phong kiến tiến thẳng lên tư sản. <strong>Việt Nam</strong> bỏ qua chế độ TBCN, quá độ từ thuộc địa nửa phong kiến lên <strong>Nhà nước XHCN</strong>.",
           student: "Đừng nhầm lẫn 'Kiểu nhà nước' (dựa trên hình thái KT-XH) với 'Hình thức nhà nước' (Quân chủ, Cộng hòa, Đơn nhất, Liên bang). Cùng một kiểu Nhà nước Tư sản nhưng Anh là Quân chủ lập hiến, còn Mỹ là Cộng hòa Tổng thống."
         },
-        trap: "<strong>Bẫy kinh điển:</strong> Nhận định <em>'Nhà nước Giéc-manh là điển hình của kiểu nhà nước chủ nô'</em> hoặc <em>'Mọi quốc gia đều phải trải qua tuần tự 4 kiểu nhà nước'</em> ➔ Đều là <strong>SAI</strong>.",
+        trap: "<strong>Bẫy kinh điển (Câu 3/80c):</strong> (1) Nhận định <em>'Nhà nước Giéc-manh là điển hình của kiểu nhà nước chủ nô'</em> ➔ <strong>SAI</strong> (tiến thẳng lên phong kiến). (2) Việt Nam thời Pháp thuộc là <em>nhà nước thuộc địa nửa phong kiến</em>, không phải kiểu nhà nước tư sản cận đại điển hình.",
         thinking: {
           question: "Tại sao các học giả tư sản thường phân loại nhà nước thành 'Nhà nước tự do' và 'Nhà nước độc tài' thay vì 4 kiểu nhà nước như học thuyết Mác – Lênin?",
           hint1: "Cách phân loại của họ dựa vào tiêu chí nào: phương pháp cai trị bề ngoài hay cơ sở kinh tế – giai cấp?",
@@ -1306,7 +1359,7 @@
 
       // ==================== CHƯƠNG II ====================
       {
-        id: "4", topicId: 2, title: "Bài 4: Bản chất Nhà nước (Tính giai cấp & Tính xã hội)",
+        id: "4", topicId: 2, title: "Bài 4: Bản chất Nhà nước (Tính giai cấp & Tính xã hội) & Vai trò xã hội của NN XHCN",
         quote: "Bản chất nhà nước là tổng hợp những mặt, những mối liên hệ, thuộc tính tất nhiên, tương đối ổn định bên trong nhà nước, quy định sự tồn tại, vận động và phát triển của nhà nước; thể hiện thống nhất qua hai thuộc tính cơ bản là Tính giai cấp và Tính xã hội.",
         bodyHtml: `
           <div class="section-heading">I. Phân tích sâu 02 thuộc tính của Bản chất Nhà nước</div>
@@ -1322,13 +1375,24 @@
             <p>Bên cạnh việc bảo vệ giai cấp cầm quyền, nhà nước còn đại diện chính thức cho toàn xã hội để tổ chức, duy trì trật tự sống chung và giải quyết các <strong>công việc công cộng</strong> mà từng cá nhân hay nhóm xã hội riêng lẻ không thể tự đảm đương (đắp đê trị thủy, hạ tầng giao thông, y tế, giáo dục, phòng chống thiên tai dịch bệnh, bảo vệ môi trường, an sinh xã hội). Tính xã hội chính là tiền đề để duy trì tính giai cấp và tính chính danh của nhà nước.</p>
           </div>
           <div class="analysis-block">
-            <h4>3. Mối quan hệ biện chứng &amp; Quy luật tiến bộ lịch sử</h4>
+            <h4>3. Mối quan hệ biện chứng &amp; Quy luật tiến bộ lịch sử (Câu 5/61c)</h4>
             <p>Hai thuộc tính gắn bó hữu cơ, chế ước lẫn nhau trong một chỉnh thể: không có nhà nước nào chỉ thuần túy một thuộc tính mà thiếu vắng thuộc tính kia. Nếu nhà nước bỏ rơi tính xã hội, kinh tế sẽ kiệt quệ và nhà nước tất yếu bị lật đổ. Các yếu tố quy định bản chất gồm: cơ sở KT-XH, cơ cấu giai cấp, ý thức hệ, truyền thống văn hóa và bối cảnh quốc tế.<br>
-            <strong>Quy luật vận động lịch sử:</strong> Qua các kiểu nhà nước, <em>tính xã hội ngày càng mở rộng</em> (nhà nước kiến tạo, cung ứng dịch vụ công), còn <em>tính giai cấp theo nghĩa bạo lực trấn áp ngày càng thu hẹp</em>.</p>
+            <strong>Quy luật vận động lịch sử:</strong> Qua các kiểu nhà nước, <em>tính xã hội ngày càng mở rộng</em> (nhà nước kiến tạo, cung ứng dịch vụ công), còn <em>tính giai cấp theo nghĩa bạo lực trấn áp ngày càng thu hẹp</em>. Ở Việt Nam, tính giai cấp công nhân hòa quyện với tính xã hội; tuy nhiên trong nền kinh tế thị trường nhiều thành phần vẫn tồn tại sự khác biệt lợi ích cục bộ đòi hỏi Nhà nước phải điều hòa bằng pháp luật.</p>
           </div>
+
+          <div class="section-heading">II. Bản chất "Của dân, Do dân, Vì dân" &amp; Vai trò xã hội của Nhà nước CHXHCN Việt Nam</div>
           <div class="analysis-block" style="border-left-color:var(--gold);">
-            <h4>4. Sự kết tinh bản chất tại Nhà nước Pháp quyền XHCN Việt Nam (Điều 2 HP 2013 &amp; Chương IX Giáo trình ĐHLHN)</h4>
-            <p>Khác với các kiểu nhà nước bóc lột nơi mặt giai cấp và mặt xã hội đối lập gay gắt, Nhà nước CHXHCN Việt Nam là "nhà nước kiểu mới" <strong>của Nhân dân, do Nhân dân, vì Nhân dân</strong>. Lợi ích cơ bản của giai cấp công nhân thống nhất hữu cơ với lợi ích của giai cấp nông dân, tầng lớp trí thức và toàn dân tộc, tạo nên sự quyện hòa giữa tính giai cấp công nhân, tính nhân dân và tính dân tộc sâu sắc theo phương châm: <em>“Dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát, dân thụ hưởng”</em>.</p>
+            <h4>1. Tư tưởng Hồ Chí Minh &amp; Ba vế của Nhà nước kiểu mới (Điều 2 Hiến pháp 2013)</h4>
+            <p>Nhà nước CHXHCN Việt Nam là Nhà nước pháp quyền XHCN <strong>của Nhân dân, do Nhân dân, vì Nhân dân</strong> (Điều 2 HP 2013). Theo tư tưởng Hồ Chí Minh, cán bộ nhà nước vừa là người lãnh đạo vừa là <em>"công bộc, đầy tớ trung thành của nhân dân"</em>, phải rèn luyện <em>"cần, kiệm, liêm, chính, chí công, vô tư"</em>, thấm nhuần chân lý lịch sử <em>"đẩy thuyền là dân, lật thuyền cũng là dân"</em>:<br>
+            • <strong>Nhà nước CỦA Nhân dân:</strong> Tất cả quyền lực nhà nước thuộc về Nhân dân; Nhân dân là chủ thể tối cao của quyền lực nhà nước.<br>
+            • <strong>Nhà nước DO Nhân dân:</strong> Nhân dân lập nên nhà nước thông qua bầu cử dân chủ, trực tiếp góp ý xây dựng pháp luật, tham gia quản lý và giám sát quyền lực.<br>
+            • <strong>Nhà nước VÌ Nhân dân:</strong> Mọi chủ trương, chính sách, pháp luật đều hướng tới mục tiêu dân giàu, nước mạnh, bảo vệ quyền con người, quyền công dân.</p>
+          </div>
+          <div class="analysis-block" style="border-left-color:var(--navy);">
+            <h4>2. Cơ chế thực hiện Vai trò xã hội của Nhà nước CHXHCN Việt Nam (Câu 6/80c)</h4>
+            <p>• <strong>Thiết lập trật tự xã hội &amp; hoàn thiện pháp luật đồng bộ:</strong> Xây dựng hệ thống pháp luật theo 03 nguyên tắc: bảo đảm tính thống nhất, tính khả thi và tính công khai, minh bạch.<br>
+            • <strong>Bảo đảm cung ứng dịch vụ công qua 02 phương thức:</strong> (1) <em>Trực tiếp cung ứng</em> thông qua các doanh nghiệp nhà nước hoạt động công ích và đơn vị sự nghiệp công lập (trường học, bệnh viện công); (2) <em>Ủy nhiệm hoặc đặt hàng, mua lại dịch vụ</em> của các tổ chức xã hội, doanh nghiệp tư nhân (xã hội hóa dịch vụ công).<br>
+            • <strong>Điều tiết phân phối công bằng &amp; an sinh xã hội bằng 04 công cụ vĩ mô:</strong> (1) <em>Thuế</em> (thuế thu nhập lũy tiến); (2) <em>Ngân sách nhà nước</em> (đầu tư vùng sâu, vùng xa); (3) <em>Tín dụng ưu đãi</em>; (4) <em>Hệ thống an sinh xã hội</em> gắn với các chính sách nhân văn <em>"đền ơn đáp nghĩa"</em>, <em>"uống nước nhớ nguồn"</em>, <em>"xóa đói giảm nghèo"</em>.</p>
           </div>
         `,
         examples: {
@@ -1351,28 +1415,29 @@
         id: "5", topicId: 2, title: "Bài 5: Chức năng Nhà nước & Hình thức, Phương pháp thực hiện",
         quote: "Chức năng của nhà nước là những phương diện (mặt) hoạt động cơ bản của nhà nước, thể hiện bản chất, vai trò xã hội của nhà nước và nhằm thực hiện những nhiệm vụ đặt ra trước nhà nước trong từng giai đoạn phát triển.",
         bodyHtml: `
-          <div class="section-heading">I. Phân biệt Chức năng, Nhiệm vụ &amp; Công việc của Nhà nước</div>
+          <div class="section-heading">I. Phân biệt Chức năng, Nhiệm vụ &amp; Công việc của Nhà nước (Câu 7/61c)</div>
           <div class="table-wrap">
             <table class="acad-table">
               <thead><tr><th>Tiêu chí</th><th>Nhiệm vụ của Nhà nước</th><th>Chức năng của Nhà nước</th><th>Công việc nhà nước làm</th></tr></thead>
               <tbody>
-                <tr><td>Bản chất</td><td>Mục tiêu, vấn đề đặt ra đòi hỏi nhà nước phải giải quyết trong từng thời kỳ.</td><td><strong>Phương diện hoạt động cơ bản, bao trùm</strong> để thực hiện nhiệm vụ.</td><td>Hoạt động, sự vụ cụ thể, chi tiết hằng ngày.</td></tr>
+                <tr><td>Bản chất</td><td>Mục tiêu, vấn đề đặt ra đòi hỏi nhà nước phải giải quyết (gồm <em>nhiệm vụ chiến lược lâu dài</em> và <em>nhiệm vụ trước mắt, cấp bách</em>).</td><td><strong>Phương diện hoạt động cơ bản, bao trùm</strong> để thực hiện nhiệm vụ.</td><td>Hoạt động, sự vụ cụ thể, chi tiết hằng ngày.</td></tr>
                 <tr><td>Tính ổn định</td><td>Thay đổi theo từng giai đoạn lịch sử, kế hoạch 5 năm, 10 năm.</td><td><strong>Thường xuyên, ổn định lâu dài</strong> suốt quá trình tồn tại của kiểu nhà nước.</td><td>Nhất thời, phát sinh theo tình huống cụ thể.</td></tr>
                 <tr><td>Mối quan hệ</td><td>Có trước, quyết định số lượng và nội dung của chức năng.</td><td>Là phương tiện thực hiện nhiệm vụ; bao trùm các công việc cụ thể.</td><td>Là biểu hiện sinh động, cụ thể hóa của chức năng.</td></tr>
               </tbody>
             </table>
           </div>
-          <div class="section-heading">II. Phân loại Chức năng &amp; Hình thức, Phương pháp thực hiện</div>
+          <div class="section-heading">II. Phân loại Chức năng &amp; Hình thức, Phương pháp thực hiện (Trang 145 Giáo trình)</div>
           <div class="analysis-block">
-            <h4>1. Phân loại Chức năng Nhà nước &amp; Quan hệ Đối nội – Đối ngoại</h4>
+            <h4>1. Phân loại Chức năng Nhà nước &amp; Quan hệ Đối nội – Đối ngoại (Câu 8, 9/61c)</h4>
             <p>• <strong>Căn cứ phạm vi hoạt động (quan trọng nhất):</strong> <em>Chức năng đối nội</em> (quản lý kinh tế, văn hóa – xã hội, bảo đảm an ninh trật tự, bảo vệ quyền con người) và <em>Chức năng đối ngoại</em> (bảo vệ Tổ quốc, thiết lập quan hệ ngoại giao, hợp tác quốc tế, tham gia giải quyết vấn đề toàn cầu).<br>
             • <strong>Mối quan hệ biện chứng:</strong> Chức năng <strong>đối nội giữ vai trò quyết định</strong> đối với chức năng đối ngoại (xuất phát từ nhu cầu nội tại của đất nước); ngược lại chức năng <strong>đối ngoại phục vụ và tác động mạnh mẽ trở lại</strong> chức năng đối nội.<br>
+            • <strong>Các yếu tố quy định chức năng:</strong> Bản chất nhà nước, cơ sở KT-XH, nhiệm vụ từng giai đoạn, truyền thống văn hóa và hoàn cảnh quốc tế (toàn cầu hóa, hội nhập quốc tế, biến đổi khí hậu, tội phạm xuyên quốc gia).<br>
             • <strong>Căn cứ tính chất pháp lý:</strong> Chức năng lập pháp, hành pháp, tư pháp. <strong>Căn cứ tính chất hoạt động:</strong> Chức năng cơ bản và chức năng không cơ bản.</p>
           </div>
           <div class="analysis-block" style="border-left-color:var(--gold);">
-            <h4>2. Ba hình thức pháp lý &amp; Hai phương pháp thực hiện chức năng</h4>
+            <h4>2. Ba hình thức pháp lý &amp; Hai phương pháp thực hiện chức năng (Câu 10/61c)</h4>
             <p>• <strong>03 hình thức pháp lý:</strong> (1) <em>Xây dựng pháp luật</em>; (2) <em>Tổ chức thực hiện pháp luật</em>; (3) <em>Bảo vệ pháp luật</em>. <strong>Lưu ý sâu:</strong> Ba hình thức này <strong>không đồng nhất hoàn toàn</strong> với ba nhánh quyền lực (lập pháp, hành pháp, tư pháp). Thực tế, cơ quan hành pháp (Chính phủ) vẫn ban hành văn bản QPPL (Nghị định — xây dựng PL) và xử phạt vi phạm hành chính (bảo vệ PL).<br>
-            • <strong>02 phương pháp thực hiện:</strong> (1) <em>Giáo dục, thuyết phục</em> (tuyên truyền, khuyến khích, nêu gương — là phương pháp <strong>cơ bản, bền vững nhất</strong>); (2) <em>Cưỡng chế nhà nước</em> (áp dụng chế tài bắt buộc — là biện pháp hậu thuẫn cuối cùng khi thuyết phục thất bại).</p>
+            • <strong>02 phương pháp thực hiện (Trang 145 Giáo trình):</strong> (1) <em>Giáo dục, thuyết phục</em> (tuyên truyền, khuyến khích, nêu gương nhằm nâng cao ý thức trách nhiệm, tự giác với tinh thần làm chủ — là phương pháp <strong>cơ bản, bền vững nhất</strong>); (2) <em>Cưỡng chế nhà nước</em> (áp dụng các biện pháp hành chính, kinh tế, tác động tâm lý bắt buộc — chỉ là <strong>biện pháp cuối cùng</strong> khi giáo dục thuyết phục không đạt kết quả, đồng thời bản thân cưỡng chế cũng hướng tới mục đích giáo dục và ngăn ngừa vi phạm nghiêm trọng hơn).</p>
           </div>
         `,
         examples: {
@@ -1395,7 +1460,7 @@
         id: "6", topicId: 2, title: "Bài 6: Hình thức Nhà nước (Chính thể – Cấu trúc – Chế độ chính trị)",
         quote: "Hình thức nhà nước là cách thức tổ chức quyền lực nhà nước và những phương pháp để thực hiện quyền lực nhà nước, được hợp thành từ 03 yếu tố: Hình thức chính thể, Hình thức cấu trúc nhà nước và Chế độ chính trị.",
         bodyHtml: `
-          <div class="section-heading">I. Yếu tố 1: Hình thức Chính thể (Quân chủ vs Cộng hòa)</div>
+          <div class="section-heading">I. Yếu tố 1: Hình thức Chính thể (Quân chủ vs Cộng hòa — Câu 4/61c)</div>
           <div class="analysis-block">
             <h4>1. Chính thể Quân chủ (Quyền lực tối cao kế vị / thế tập)</h4>
             <p>• <strong>Quân chủ tuyệt đối:</strong> Vua nắm trọn cả ba quyền lập pháp, hành pháp, tư pháp; quyền lực vô hạn (phong kiến cổ đại, Brunei, Ả Rập Xê Út).<br>
@@ -1419,7 +1484,7 @@
             </table>
           </div>
 
-          <div class="section-heading">II. Yếu tố 2: Hình thức Cấu trúc Nhà nước &amp; Yếu tố 3: Chế độ Chính trị</div>
+          <div class="section-heading">II. Yếu tố 2: Hình thức Cấu trúc Nhà nước &amp; Yếu tố 3: Chế độ Chính trị (Câu 6/61c)</div>
           <div class="table-wrap">
             <table class="acad-table">
               <thead><tr><th>Tiêu chí</th><th>Nhà nước Đơn nhất</th><th>Nhà nước Liên bang</th></tr></thead>
@@ -1433,10 +1498,10 @@
             </table>
           </div>
           <div class="analysis-block">
-            <h4>Phân biệt với Nhà nước Liên minh &amp; Chế độ Chính trị &amp; Hồ sơ Việt Nam</h4>
+            <h4>Phân biệt với Nhà nước Liên minh &amp; Chế độ Chính trị &amp; Hồ sơ Việt Nam (Cập nhật 2025–2026)</h4>
             <p>• <strong>Nhà nước liên minh (Confederation):</strong> Là sự liên kết lỏng lẻo, tạm thời giữa các quốc gia độc lập có chủ quyền vì mục tiêu chung (như Hoa Kỳ 1776–1787, Liên minh châu Âu EU ở góc độ liên kết siêu quốc gia), không tạo ra một nhà nước thống nhất mới nên không phải hình thức cấu trúc cơ bản.<br>
-            • <strong>Chế độ chính trị:</strong> Tổng thể phương pháp thực hiện quyền lực nhà nước, gồm <em>Chế độ dân chủ</em> (công khai, minh bạch, giáo dục thuyết phục, bảo đảm quyền công dân qua dân chủ trực tiếp &amp; đại diện) và <em>Chế độ phản dân chủ</em> (độc đoán, chuyên chế, bạo lực trấn áp, như chế độ phát xít Hitler).<br>
-            • <strong>Hồ sơ Hình thức Nhà nước Việt Nam (Hiến pháp 2013):</strong> Chính thể <em>Cộng hòa XHCN</em> + Cấu trúc <em>Nhà nước đơn nhất</em> (Điều 1, Chương IX) + Chế độ <em>Dân chủ XHCN</em> (Điều 2, Điều 6).</p>
+            • <strong>Chế độ chính trị:</strong> Tổng thể phương pháp thực hiện quyền lực nhà nước, gồm <em>Chế độ dân chủ</em> (công khai, minh bạch, giáo dục thuyết phục, bảo đảm quyền công dân qua dân chủ trực tiếp &amp; đại diện) và <em>Chế độ phản dân chủ</em> (độc đoán, chuyên chế, bạo lực trấn áp, như chế độ phát xít Hitler — lưu ý tránh lỗi gõ nhầm "phân dân chủ").<br>
+            • <strong>Hồ sơ Hình thức Nhà nước Việt Nam hiện hành:</strong> Chính thể <em>Cộng hòa XHCN</em> + Cấu trúc <em>Nhà nước đơn nhất</em> (Điều 1, Chương IX HP 2013; chính quyền địa phương tổ chức theo mô hình 02 cấp: cấp tỉnh và cấp xã theo NQ 203/2025/QH15 &amp; Luật 72/2025/QH15) + Chế độ <em>Dân chủ XHCN</em> (Điều 2, Điều 6).</p>
           </div>
         `,
         examples: {
@@ -1459,26 +1524,27 @@
         id: "7", topicId: 2, title: "Bài 7: Bộ máy Nhà nước, Nguyên tắc tổ chức & Hệ thống chính trị",
         quote: "Bộ máy nhà nước là hệ thống các cơ quan nhà nước từ trung ương xuống địa phương, được tổ chức và hoạt động theo những nguyên tắc chung thống nhất nhằm thực hiện chức năng, nhiệm vụ của nhà nước.",
         bodyHtml: `
-          <div class="section-heading">I. Bộ máy Nhà nước, Cơ quan Nhà nước &amp; Đơn vị sự nghiệp công lập</div>
+          <div class="section-heading">I. Bộ máy Nhà nước, Cơ quan Nhà nước &amp; Đơn vị sự nghiệp công lập (Câu 11–14/61c)</div>
           <div class="analysis-block">
             <h4>1. Đặc điểm của Bộ máy Nhà nước &amp; Cơ quan Nhà nước ("Hiện thân" của Nhà nước)</h4>
-            <p>• <strong>Bộ máy nhà nước</strong> không phải tập hợp cơ học các cơ quan rời rạc mà là một <strong>hệ thống chỉnh thể thống nhất</strong> liên kết theo chiều dọc (trung ương – địa phương) và chiều ngang (lập pháp – hành pháp – tư pháp).<br>
-            • <strong>Cơ quan nhà nước là "HIỆN THÂN" của Nhà nước:</strong> Bản thân Nhà nước là thực thể trừu tượng, chỉ thông qua các cơ quan nhà nước nhân danh Nhà nước ban hành quyết định pháp lý có hiệu lực bắt buộc chung hoặc cá biệt thì quyền lực công mới hiện hữu trong thực tế. Theo nguyên tắc pháp chế ('chiếc lồng thể chế'): <strong>Cơ quan nhà nước chỉ được làm những gì pháp luật cho phép</strong> (ngược lại với công dân được làm tất cả những gì pháp luật không cấm).<br>
-            • <strong>Phân biệt rạch ròi với Đơn vị sự nghiệp công lập:</strong> Trường đại học công lập, bệnh viện công lập, đài truyền hình quốc gia là <strong>đơn vị sự nghiệp công lập</strong> cung ứng dịch vụ công (giáo dục, y tế, truyền thông), <em>không phải cơ quan nhà nước</em> vì không có thẩm quyền quản lý hành chính công quyền.</p>
+            <p>• <strong>Bộ máy nhà nước</strong> không phải tập hợp cơ học các cơ quan rời rạc mà là một <strong>hệ thống chỉnh thể thống nhất</strong> liên kết theo chiều dọc (trung ương – địa phương) và chiều ngang (lập pháp – hành pháp – tư pháp). Quan điểm <em>"Nhà nước nhỏ, xã hội lớn"</em> (Câu 11) không phải thu hẹp cực đoan vai trò nhà nước mà là tinh gọn bộ máy hành chính cồng kềnh, chuyển từ "bao cấp, làm thay" sang "kiến tạo, phục vụ", xã hội hóa dịch vụ công.<br>
+            • <strong>Cơ quan nhà nước là "HIỆN THÂN" của Nhà nước (Câu 13):</strong> Bản thân Nhà nước là thực thể trừu tượng, chỉ thông qua các cơ quan nhà nước nhân danh Nhà nước ban hành quyết định pháp lý có hiệu lực bắt buộc chung hoặc cá biệt thì quyền lực công mới hiện hữu trong thực tế. Theo nguyên tắc pháp chế ('chiếc lồng thể chế'): <strong>Cơ quan nhà nước chỉ được làm những gì pháp luật cho phép</strong> (ngược lại với công dân được làm tất cả những gì pháp luật không cấm).<br>
+            • <strong>06 căn cứ thiết lập Cơ quan nhà nước (Câu 14):</strong> Nhu cầu quản lý xã hội; Chức năng, nhiệm vụ cụ thể; Cơ sở chính trị – pháp lý; Nguồn lực nhân sự và tài chính; Đặc thù địa lý – dân cư; và nguyên tắc hiện đại <em>"Một việc chỉ giao một cơ quan chủ trì chịu trách nhiệm chính"</em>.<br>
+            • <strong>Phân biệt rạch ròi với Đơn vị sự nghiệp công lập &amp; Doanh nghiệp nhà nước:</strong> Trường đại học công lập, bệnh viện công lập, đài truyền hình quốc gia là <strong>đơn vị sự nghiệp công lập</strong> cung ứng dịch vụ công (giáo dục, y tế, truyền thông); Tập đoàn Điện lực, Viettel là <strong>doanh nghiệp nhà nước</strong> sản xuất kinh doanh — <em>không phải cơ quan nhà nước</em> vì không có thẩm quyền quản lý hành chính công quyền.</p>
           </div>
-          <div class="section-heading">II. Nguyên tắc tổ chức BMNN Việt Nam &amp; Hệ thống chính trị</div>
+          <div class="section-heading">II. Nguyên tắc tổ chức BMNN Việt Nam &amp; Mối quan hệ Đảng – Nhà nước (Trang 150, 165, 173 Giáo trình)</div>
           <div class="analysis-block">
-            <h4>05 nguyên tắc cốt lõi tại Việt Nam &amp; Tính độc lập tương đối của Tòa án</h4>
+            <h4>05 nguyên tắc cốt lõi tại Việt Nam &amp; Tính độc lập tương đối của Tòa án (Câu 15–18/61c)</h4>
             <p>1. Quyền lực nhà nước là <strong>thống nhất</strong>, có sự <strong>phân công, phối hợp và kiểm soát</strong> giữa lập pháp, hành pháp, tư pháp (Điều 2 HP 2013). <em>Lưu ý vấn đáp:</em> Trong nguyên tắc thống nhất quyền lực, <strong>Tòa án chỉ độc lập tương đối</strong> (khi xét xử Thẩm phán, Hội thẩm độc lập và chỉ tuân theo pháp luật; nhưng về tổ chức nhân sự, Chánh án TANDTC do Quốc hội bầu và chịu trách nhiệm báo cáo trước Quốc hội).<br>
-            2. Bảo đảm sự lãnh đạo của Đảng Cộng sản Việt Nam (Điều 4 HP 2013).<br>
-            3. Tập trung dân chủ (kết hợp chỉ đạo tập trung thống nhất từ trung ương với phát huy sáng tạo của địa phương).<br>
-            4. Pháp chế XHCN.<br>
-            5. Bình đẳng, đoàn kết giữa các dân tộc.</p>
-            <p><strong>Hệ thống chính trị Việt Nam</strong> gồm 3 trụ cột: <em>Đảng Cộng sản Việt Nam</em> (lãnh đạo) – <em>Nhà nước CHXHCN Việt Nam</em> (vị trí <strong>trung tâm</strong> quản lý xã hội bằng pháp luật) – <em>Mặt trận Tổ quốc &amp; các tổ chức chính trị – xã hội</em> (giám sát, phản biện xã hội).</p>
+            2. <strong>Nguyên tắc Đảng lãnh đạo Nhà nước và xã hội (Điều 4 HP 2013):</strong> Đảng đề ra đường lối chính trị, chủ trương lớn; lãnh đạo nhà nước thể chế hóa đường lối thành pháp luật; giới thiệu đội ngũ cán bộ đủ năng lực, uy tín đảm nhận chức vụ quan trọng; kiểm tra, giám sát và phát huy vai trò tiên phong gương mẫu của đảng viên. <strong>Điểm mấu chốt giáo trình:</strong> Khác với phương pháp quản lý nhà nước, <em>Đảng không sử dụng yếu tố cưỡng chế của quyền lực nhà nước</em> mà lãnh đạo bằng giáo dục, thuyết phục; đồng thời <strong>Đảng lãnh đạo nhưng không làm thay Nhà nước</strong>, phải phân định rạch ròi vai trò lãnh đạo của Đảng và chức năng quản lý của Nhà nước, khắc phục độc đoán, chuyên quyền, bao biện làm thay.<br>
+            3. <strong>Bảo đảm sự tham gia đông đảo của nhân dân vào quản lý nhà nước (Trang 182 Giáo trình):</strong> Vì không thể và không kinh tế nếu đào tạo mọi người dân thành công chức chuyên môn, Nhà nước thu hút nhân dân tham gia thông qua bầu cử, góp ý pháp luật, giám sát xã hội theo phương châm <em>“Dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát, dân thụ hưởng”</em>.<br>
+            4. <strong>Tập trung dân chủ</strong> (kết hợp chỉ đạo tập trung thống nhất từ trung ương với phát huy chủ động, sáng tạo của địa phương).<br>
+            5. <strong>Pháp chế XHCN</strong> và <strong>Bình đẳng, đoàn kết giữa các dân tộc</strong>.</p>
+            <p><strong>Hệ thống chính trị Việt Nam (Câu 18/61c)</strong> gồm 3 trụ cột: <em>Đảng Cộng sản Việt Nam</em> (lãnh đạo) – <em>Nhà nước CHXHCN Việt Nam</em> (vị trí <strong>trung tâm</strong> quản lý xã hội bằng pháp luật) – <em>Mặt trận Tổ quốc &amp; các tổ chức chính trị – xã hội</em> (giám sát, phản biện xã hội). 03 phương thức tham gia của sinh viên: (1) Dân chủ đại diện qua bầu cử ĐBQH/HĐND; (2) Dân chủ trực tiếp qua góp ý dự thảo luật, sinh hoạt Đoàn/Hội; (3) Tuân thủ pháp luật và thực hiện quyền khiếu nại, tố cáo.</p>
           </div>
         `,
         examples: {
-          legal: "Theo <strong>Điều 69, 94, 102 Hiến pháp 2013</strong>: Quốc hội thực hiện quyền lập pháp, Chính phủ thực hiện quyền hành pháp, Tòa án nhân dân thực hiện quyền tư pháp — tạo thành chỉnh thể thống nhất có kiểm soát lẫn nhau.",
+          legal: "Theo <strong>Điều 69, 94, 102 Hiến pháp 2013</strong>: Quốc hội thực hiện quyền lập pháp, Chính phủ thực hiện quyền hành pháp, Tòa án nhân dân thực hiện quyền tư pháp. Thực hiện cải cách tinh gọn bộ máy, cơ cấu Chính phủ nhiệm kỳ Quốc hội khóa XVI (<strong>Nghị quyết 09/2026/QH16</strong> ngày 07/4/2026) tinh gọn còn <strong>14 Bộ và 03 cơ quan ngang Bộ</strong>.",
           student: "Trường Đại học Luật Hà Nội là đơn vị sự nghiệp công lập trực thuộc Bộ Tư pháp (không phải cơ quan nhà nước), còn Bộ Tư pháp mới là cơ quan nhà nước."
         },
         trap: "<strong>Bẫy kinh điển 1:</strong> <em>'Trường học công lập, bệnh viện công lập là cơ quan nhà nước'</em> ➔ <strong>SAI</strong>.<br><strong>Bẫy kinh điển 2:</strong> <em>'Cơ quan nhà nước được làm những gì pháp luật không cấm'</em> ➔ <strong>SAI</strong> (chỉ được làm những gì pháp luật cho phép).",
@@ -1499,7 +1565,7 @@
         bodyHtml: `
           <div class="section-heading">I. Lịch sử tư tưởng &amp; 6 Đặc trưng theo Nghị quyết 27-NQ/TW (09/11/2022)</div>
           <div class="analysis-block">
-            <h4>Hành trình tư tưởng và bước ngoặt quan hệ Nhà nước – Công dân</h4>
+            <h4>Hành trình tư tưởng và bước ngoặt quan hệ Nhà nước – Công dân (Câu 19/61c)</h4>
             <p>Khởi nguồn từ <strong>John Locke</strong> (quyền tự nhiên), <strong>Montesquieu</strong> (phân quyền kiềm chế – đối trọng), đến các luật gia Đức <strong>Karl Welcker</strong> (người đầu tiên dùng thuật ngữ <em>Rechtsstaat</em>) và <strong>G. Jellinek</strong> (học thuyết nhà nước <em>tự giới hạn quyền lực</em> bằng pháp luật). Bước ngoặt lịch sử của nhà nước pháp quyền là chuyển từ quan hệ "xin – cho, cai trị" sang <strong>quan hệ trách nhiệm pháp lý qua lại bình đẳng giữa Nhà nước và Công dân</strong>.</p>
             <p><strong>6 đặc trưng cốt lõi của NN pháp quyền XHCN Việt Nam (Nghị quyết 27-NQ/TW &amp; Điều 2, 14 HP 2013):</strong> (1) Do Đảng Cộng sản lãnh đạo; (2) Của Nhân dân, do Nhân dân, vì Nhân dân; (3) Tôn trọng, bảo đảm, bảo vệ quyền con người, quyền công dân; (4) Thượng tôn Hiến pháp và pháp luật; (5) Quyền lực NN thống nhất, có phân công, phối hợp, kiểm soát; (6) Hệ thống pháp luật dân chủ, công bằng, minh bạch, Tòa án xét xử độc lập, tôn trọng điều ước quốc tế.</p>
           </div>
@@ -1545,17 +1611,26 @@
             2. <strong>Thừa nhận quyết định, bản án của cơ quan tư pháp/hành chính</strong> làm khuôn mẫu cho vụ việc tương tự ➔ tạo thành <em>Tiền lệ pháp (Án lệ)</em>.<br>
             3. <strong>Ban hành quy tắc xử sự mới</strong> thông qua hoạt động lập pháp chính thức ➔ tạo thành <em>Văn bản quy phạm pháp luật</em>.</p>
           </div>
-          <div class="section-heading">II. Triết lý "Nhà nước là bà đỡ của pháp luật"</div>
+          <div class="section-heading">II. Triết lý "Nhà nước là bà đỡ của pháp luật" &amp; Trường phái PL Tự nhiên vs Thực định</div>
           <div class="analysis-block">
-            <h4>Phân biệt "Bà đỡ" với "Mẹ đẻ" — Chống căn bệnh duy ý chí</h4>
+            <h4>1. Phân biệt "Bà đỡ" với "Mẹ đẻ" — Chống căn bệnh duy ý chí (Câu 20, 22/61c)</h4>
             <p>Pháp luật không phải sản phẩm thuần túy do nhà làm luật ngồi trong phòng lạnh tưởng tượng ra. Nó bắt nguồn khách quan từ nhu cầu của đời sống kinh tế – xã hội (<strong>"biên bản của cuộc sống"</strong>). Nhà nước không phải là "mẹ đẻ" muốn tạo ra luật thế nào cũng được, mà chỉ là <strong>"bà đỡ"</strong> có nhiệm vụ lắng nghe quy luật khách quan, chắt lọc và thể chế hóa thành ngôn ngữ pháp lý chuẩn xác, khả thi. Nếu Nhà nước tự coi mình là "mẹ đẻ", lập pháp sẽ rơi vào <strong>bệnh duy ý chí</strong>, ban hành luật xa rời thực tế.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="acad-table">
+              <thead><tr><th>Tiêu chí (Câu 23/61c)</th><th>Trường phái Pháp luật Tự nhiên</th><th>Trường phái Pháp luật Thực định</th></tr></thead>
+              <tbody>
+                <tr><td>Nguồn gốc &amp; Bản chất</td><td>Quyền con người, công lý, lẽ phải là những giá trị tự nhiên vốn có từ khi sinh ra, đứng trên luật thành văn.</td><td>Pháp luật là hệ thống quy tắc xử sự do Nhà nước ban hành và bảo đảm bằng cưỡng chế công quyền.</td></tr>
+                <tr><td>Vận dụng tại Việt Nam</td><td colspan="2"><strong>Hiến pháp 2013</strong> kết hợp hài hòa cả hai: Chương II công nhận, tôn trọng, bảo vệ quyền con người vốn có (tinh thần PL tự nhiên); đồng thời chuẩn hóa bằng hệ thống luật thành văn minh bạch và chỉ hạn chế quyền bằng Luật tại Điều 14 (tinh thần PL thực định).</td></tr>
+              </tbody>
+            </table>
           </div>
         `,
         examples: {
           legal: "Quy định bắt buộc <strong>đội mũ bảo hiểm có cài quai đúng quy định</strong> khi đi xe máy xuất phát từ nhu cầu khách quan bảo vệ tính mạng người dân trước tai nạn giao thông tăng cao; Nhà nước đóng vai trò 'bà đỡ' thể chế hóa thành quy phạm pháp luật.",
           student: "Những quy định trước đây từng gây tranh cãi vì thiếu thực tế (như quy định chiều cao/vòng ngực khi lái xe) chính là biểu hiện của bệnh duy ý chí khi nhà làm luật quên mất vai trò 'bà đỡ'."
         },
-        trap: "<strong>Bẫy vấn đáp:</strong> Nhận định <em>'Pháp luật hoàn toàn mang tính chủ quan vì do Nhà nước ban hành'</em> ➔ <strong>SAI</strong>. Pháp luật thống nhất giữa <em>tính khách quan</em> (bắt nguồn từ đời sống KT-XH) và <em>tính chủ quan</em> (ý chí nhà nước thể chế hóa).",
+        trap: "<strong>Bẫy vấn đáp (Câu 21/61c):</strong> Nhận định <em>'Pháp luật hoàn toàn mang tính chủ quan vì do Nhà nước ban hành'</em> ➔ <strong>SAI</strong>. Pháp luật thống nhất giữa <em>tính khách quan</em> (bắt nguồn từ đời sống KT-XH) và <em>tính chủ quan</em> (ý chí nhà nước thể chế hóa).",
         thinking: {
           question: "Để ngăn ngừa tình trạng duy ý chí trong xây dựng pháp luật ở Việt Nam hiện nay, giải pháp quan trọng nhất là gì?",
           hint1: "Trước khi ban hành một đạo luật mới, cơ quan soạn thảo cần làm gì để biết tác động của nó tới người dân và doanh nghiệp?",
@@ -1568,7 +1643,7 @@
         ]
       },
       {
-        id: "10", topicId: 3, title: "Bài 10: Định nghĩa, Bản chất, Đặc trưng & Mối quan hệ của Pháp luật",
+        id: "10", topicId: 3, title: "Bài 10: Định nghĩa, Bản chất, Đặc trưng, Tính định hướng & Mối quan hệ của Pháp luật",
         quote: "Pháp luật là hệ thống các quy tắc xử sự chung do Nhà nước đặt ra hoặc thừa nhận và bảo đảm thực hiện nhằm điều chỉnh các quan hệ xã hội theo mục đích, định hướng nhất định.",
         bodyHtml: `
           <div class="section-heading">I. Bản chất của Pháp luật (Tính giai cấp &amp; Tính xã hội)</div>
@@ -1589,16 +1664,20 @@
               </tbody>
             </table>
           </div>
-          <div class="section-heading">III. Mối quan hệ của Pháp luật với Kinh tế, Chính trị và Nhà nước (Chuẩn Giáo trình)</div>
+          <div class="section-heading">III. Tính tiên phong (định hướng), Tính ổn định tương đối &amp; Mối quan hệ của Pháp luật (Trang 74, 77 Giáo trình)</div>
           <div class="analysis-block">
-            <h4>Vị trí của Pháp luật trong Kiến trúc thượng tầng &amp; Tương tác hai chiều</h4>
+            <h4>1. Sự kết hợp hài hòa giữa Tính cụ thể, Ổn định tương đối với Tính tiên phong (định hướng)</h4>
+            <p>Dựa trên dự báo khoa học về sự vận động có quy luật của đời sống xã hội, pháp luật không chỉ phản ánh thực tại mà còn được đặt ra để <strong>định hướng trước</strong>, thiết kế mô hình tổ chức mới và tổ chức thí điểm. Sự kết hợp hài hòa giữa <em>tính cụ thể, ổn định tương đối</em> với <em>tính tiên phong (định hướng)</em> giúp pháp luật vừa giữ vững trật tự an toàn pháp lý, vừa năng động, kế thừa và đổi mới thường xuyên; đồng thời tạo môi trường pháp lý ổn định cho <strong>quan hệ bang giao quốc tế</strong>.</p>
+          </div>
+          <div class="analysis-block" style="border-left-color:var(--gold);">
+            <h4>2. Vị trí của Pháp luật trong Kiến trúc thượng tầng &amp; Tương tác hai chiều (Câu 29–31/61c)</h4>
             <p>• <strong>Pháp luật với Kinh tế (Cơ sở hạ tầng):</strong> Kinh tế giữ vai trò quyết định sự ra đời, nội dung và tính chất của pháp luật (tính "trội" của PL so với các bộ phận khác của KTTT). Ngược lại, pháp luật tác động trở lại kinh tế theo hai hướng: <em>tích cực</em> (thúc đẩy kinh tế phát triển nếu phản ánh đúng quy luật khách quan) hoặc <em>tiêu cực</em> (kìm hãm nếu duy ý chí, lạc hậu).<br>
             • <strong>Pháp luật với Chính trị:</strong> Pháp luật là hình thức thể chế hóa đường lối, chính sách của giai cấp cầm quyền thành quy tắc bắt buộc chung; đồng thời là công cụ sắc bén để thực hiện mục tiêu chính trị.<br>
-            • <strong>Pháp luật với Nhà nước (Quan hệ hữu cơ):</strong> Nhà nước ban hành và bảo đảm thực hiện pháp luật; ngược lại, pháp luật là cơ sở pháp lý để tổ chức bộ máy nhà nước, xác lập thẩm quyền và giới hạn, kiểm soát quyền lực nhà nước ("chiếc lồng thể chế").</p>
+            • <strong>Pháp luật với Nhà nước (Trang 74 Giáo trình — Quan hệ hữu cơ):</strong> Nhà nước không thể tồn tại thiếu pháp luật và pháp luật không thể phát huy hiệu lực nếu thiếu sức mạnh của bộ máy nhà nước. Cần phê phán cả 2 quan điểm cực đoan: (1) Tuyệt đối hóa quyền lực nhà nước coi pháp luật chỉ là sản phẩm tùy tiện đứng dưới nhà nước; (2) Coi pháp luật đứng trên nhà nước bắt nhà nước phục tùng tuyệt đối tách rời thực tiễn kinh tế – xã hội. Trong NNPQ, pháp luật là <strong>"chiếc lồng thể chế"</strong> kiểm soát quyền lực nhà nước, đồng thời là nhu cầu tự thân để phân định chức năng, thẩm quyền nội bộ bộ máy nhà nước.</p>
           </div>
         `,
         examples: {
-          legal: "<strong>Hiến pháp 2013</strong> thể chế hóa Cương lĩnh xây dựng đất nước của Đảng (quan hệ Chính trị – Pháp luật) và xác lập nền kinh tế thị trường định hướng XHCN nhiều thành phần bình đẳng (quan hệ Kinh tế – Pháp luật).",
+          legal: "<strong>Hiến pháp 2013</strong> thể chế hóa Cương lĩnh xây dựng đất nước của Đảng (quan hệ Chính trị – Pháp luật) và xác lập nền kinh tế thị trường định hướng XHCN nhiều thành phần bình đẳng (quan hệ Kinh tế – Pháp luật). Việc Quốc hội ban hành các Nghị quyết thí điểm cơ chế, chính sách đặc thù phát triển đô thị, trung tâm tài chính là biểu hiện sinh động của <em>tính tiên phong (định hướng)</em> của pháp luật.",
           student: "Bản án tuyên phạt một bị cáo cụ thể chỉ có hiệu lực cá biệt 1 lần; còn điều luật trong Bộ luật Hình sự áp dụng cho mọi người, lặp đi lặp lại nhiều lần — đó là tính quy phạm phổ biến."
         },
         trap: "<strong>Bẫy nhận định:</strong> <em>'Pháp luật chỉ tác động tích cực thúc đẩy kinh tế phát triển'</em> ➔ <strong>SAI</strong>. Nếu pháp luật duy ý chí, lạc hậu, trói buộc sáng tạo thì sẽ kìm hãm kinh tế phát triển.",
@@ -1617,14 +1696,14 @@
         id: "11", topicId: 3, title: "Bài 11: Pháp luật trong hệ thống công cụ điều chỉnh Quan hệ xã hội",
         quote: "Pháp luật giữ vị trí trung tâm, tối thượng trong hệ thống công cụ điều chỉnh quan hệ xã hội nhờ những ưu thế vượt trội, nhưng không phải vạn năng mà luôn cần sự hỗ trợ, cộng hưởng của Đạo đức, Tập quán, Tín điều tôn giáo và Quy phạm tổ chức xã hội.",
         bodyHtml: `
-          <div class="section-heading">I. 04 Ưu thế vượt trội xác lập vị trí trung tâm của Pháp luật</div>
+          <div class="section-heading">I. 04 Ưu thế vượt trội xác lập vị trí trung tâm của Pháp luật (Câu 24, 25/61c)</div>
           <div class="analysis-block">
             <p>1. <strong>Phạm vi tác động rộng lớn nhất:</strong> Bao trùm toàn lãnh thổ quốc gia và mọi tầng lớp dân cư (khác với tập quán mang tính địa phương hay tín điều chỉ áp dụng cho tín đồ).<br>
             2. <strong>Được bảo đảm thực hiện bằng quyền lực nhà nước:</strong> Có bộ máy cưỡng chế chuyên nghiệp hậu thuẫn thi hành.<br>
             3. <strong>Hình thức thể hiện minh bạch, chuẩn xác nhất:</strong> Được ghi nhận thành văn bản chặt chẽ, rõ ràng, thống nhất.<br>
             4. <strong>Tính linh hoạt, thích ứng nhanh nhất:</strong> Nhà nước có thể ban hành, sửa đổi, bãi bỏ kịp thời trước biến đổi kinh tế – công nghệ (khác với đạo đức, tập quán hình thành tự phát và biến đổi rất chậm).</p>
           </div>
-          <div class="section-heading">II. Bảng đối chiếu Pháp luật với Đạo đức, Tập quán &amp; Tín điều tôn giáo</div>
+          <div class="section-heading">II. Bảng đối chiếu Pháp luật với Đạo đức, Tập quán &amp; Tín điều tôn giáo (Câu 26–28/61c)</div>
           <div class="table-wrap">
             <table class="acad-table">
               <thead><tr><th>Tiêu chí</th><th>Pháp luật</th><th>Đạo đức</th><th>Tập quán</th><th>Tín điều tôn giáo</th></tr></thead>
@@ -1646,7 +1725,7 @@
           legal: "<strong>Điều 117 Bộ luật Dân sự 2015</strong> quy định giao dịch dân sự có hiệu lực khi mục đích và nội dung <em>không vi phạm điều cấm của luật, không trái đạo đức xã hội</em>. Ngoài ra, <strong>Điều 19 &amp; Điều 390 BLHS 2015</strong> miễn trừ trách nhiệm hình sự hành vi không tố giác tội phạm đối với ông, bà, cha, mẹ, con, cháu, anh chị em ruột, vợ/chồng (trừ tội xâm phạm an ninh quốc gia hoặc đặc biệt nghiêm trọng khác) — thể hiện sự tôn trọng chuẩn mực đạo đức gia đình.",
           student: "Khi phong tục tảo hôn hay thách cưới quá cao xung đột với Luật Hôn nhân và Gia đình, nguyên tắc là <strong>ưu tiên áp dụng pháp luật</strong> kết hợp tuyên truyền giáo dục để chuyển hóa hủ tục."
         },
-        trap: "<strong>Bẫy Câu 43 đề cương:</strong> Đánh giá luận điểm <em>'Xã hội không thể một ngày thiếu pháp luật'</em> ➔ Phải phân tích biện chứng 2 vế: <strong>Đúng</strong> trong xã hội có giai cấp và nhà nước hiện nay (thiếu 1 ngày trật tự sẽ sụp đổ); nhưng <strong>chưa chính xác tuyệt đối</strong> nếu xét toàn bộ tiến trình lịch sử nhân loại (xã hội nguyên thủy chưa có PL và xã hội cộng sản tương lai PL sẽ tự tiêu vong).",
+        trap: "<strong>Bẫy Câu 43/80c:</strong> Đánh giá luận điểm <em>'Xã hội không thể một ngày thiếu pháp luật'</em> ➔ Phải phân tích biện chứng 2 vế: <strong>Đúng</strong> trong xã hội có giai cấp và nhà nước hiện nay (thiếu 1 ngày trật tự sẽ sụp đổ); nhưng <strong>chưa chính xác tuyệt đối</strong> nếu xét toàn bộ tiến trình lịch sử nhân loại (xã hội nguyên thủy chưa có PL và xã hội cộng sản tương lai PL sẽ tự tiêu vong).",
         thinking: {
           question: "Vì sao pháp luật có nhiều ưu thế vượt trội nhưng vẫn không thể thay thế hoàn toàn đạo đức?",
           hint1: "Pháp luật có thể xử phạt một người vì họ nghĩ xấu trong đầu hoặc không nhường ghế cho người già trên xe buýt không?",
@@ -1675,14 +1754,14 @@
               <div class="pyramid-tier" style="width:98%; background:var(--navy-soft);">5. Nguồn bổ trợ: Tập quán pháp (Đ.5 BLDS) ➔ Tương tự PL &amp; Án lệ (Đ.6 BLDS, NQ 04/2019) ➔ Lẽ công bằng</div>
             </div>
           </div>
-          <div class="section-heading">II. Bảng so sánh 03 loại nguồn hình thức cơ bản &amp; Nguyên tắc Điều 156</div>
+          <div class="section-heading">II. Bảng so sánh 03 loại nguồn hình thức cơ bản &amp; Nguyên tắc Điều 156 (Câu 32–36/61c)</div>
           <div class="table-wrap">
             <table class="acad-table">
               <thead><tr><th>Loại nguồn</th><th>Bản chất &amp; Chủ thể ban hành</th><th>Ưu điểm</th><th>Hạn chế</th></tr></thead>
               <tbody>
                 <tr><td>Văn bản QPPL</td><td>Do CQNN có thẩm quyền ban hành theo đúng trình tự (<strong>Điều 2 Luật Ban hành VBQPPL số 64/2025/QH15</strong>, hiệu lực 01/4/2025).</td><td>Rõ ràng, chính xác, thống nhất toàn quốc, dễ sửa đổi.</td><td>Dễ khái quát quá mức, có độ trễ với thực tiễn mới phát sinh.</td></tr>
-                <tr><td>Án lệ (Tiền lệ pháp)</td><td>Lập luận, phán quyết trong bản án đã có hiệu lực được HĐTP TANDTC lựa chọn, công bố (hiện <strong>hơn 70 án lệ</strong>). Gồm 2 dạng: <em>tạo quy tắc mới</em> (<em>Donoghue v. Stevenson 1932</em>) &amp; <em>giải thích quy phạm thành văn</em> (<em>Án lệ 39/2020/AL</em>).</td><td>Linh hoạt, sát thực tiễn, lấp lỗ hổng luật thành văn kịp thời.</td><td>Thiếu tính hệ thống cao, phụ thuộc trình độ thẩm phán.</td></tr>
-                <tr><td>Tập quán pháp</td><td>Tập quán xã hội có sẵn được Nhà nước thừa nhận nâng lên thành luật.</td><td>Gần gũi đời sống, dễ được người dân tự nguyện tuân thủ.</td><td>Tản mạn, cục bộ địa phương, bảo thủ, chậm thay đổi.</td></tr>
+                <tr><td>Án lệ (Tiền lệ pháp)</td><td>Lập luận, phán quyết trong bản án đã có hiệu lực được HĐTP TANDTC lựa chọn, công bố (hiện <strong>hơn 70 án lệ</strong>). Gồm 2 dạng: <em>tạo quy tắc mới</em> (<em>Donoghue v. Stevenson 1932</em>) &amp; <em>giải thích quy phạm thành văn</em> (<em>Án lệ 08/2016/AL, 39/2020/AL</em>).</td><td>Linh hoạt, sát thực tiễn, lấp lỗ hổng luật thành văn kịp thời.</td><td>Thiếu tính hệ thống cao, phụ thuộc trình độ thẩm phán.</td></tr>
+                <tr><td>Tập quán pháp</td><td>Tập quán xã hội có sẵn được Nhà nước thừa nhận nâng lên thành luật (Đ.5, Đ.26 BLDS 2015).</td><td>Gần gũi đời sống, dễ được người dân tự nguyện tuân thủ.</td><td>Tản mạn, cục bộ địa phương, bảo thủ, chậm thay đổi.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1693,7 +1772,7 @@
           </div>
         `,
         examples: {
-          legal: "Theo <strong>Nghị quyết 04/2019/NQ-HĐTP</strong>, khi xét xử vụ việc có tình tiết pháp lý tương tự với Án lệ đã công bố, Thẩm phán phải nghiên cứu áp dụng; nếu không áp dụng phải <strong>nêu rõ lý do trong bản án</strong>.",
+          legal: "Theo <strong>Nghị quyết 04/2019/NQ-HĐTP</strong>, khi xét xử vụ việc có tình tiết pháp lý tương tự với Án lệ đã công bố (như <strong>Án lệ số 08/2016/AL</strong> về tính lãi suất quá hạn trong hợp đồng tín dụng hay <strong>Án lệ số 39/2020/AL</strong>), Thẩm phán phải nghiên cứu áp dụng; nếu không áp dụng phải <strong>nêu rõ lý do trong bản án</strong>.",
           student: "Một Thông tư của Bộ ban hành năm 2026 quy định trái với một Luật của Quốc hội ban hành năm 2020 thì vẫn phải áp dụng Luật năm 2020 vì Luật có bậc hiệu lực cao hơn."
         },
         trap: "<strong>Bẫy Câu 36/61c (Câu 45/80c) cực nặng:</strong> Việt Nam thừa nhận <strong>03 loại nguồn cơ bản</strong> (VBQPPL, Tập quán pháp, Án lệ) cùng Điều ước quốc tế. Hợp đồng (thỏa thuận các bên) và Quan niệm đạo đức / Lẽ công bằng theo Điều 5, 6 BLDS 2015 chỉ là <em>căn cứ giải quyết vụ việc dân sự</em>, <strong>KHÔNG phải nguồn của pháp luật</strong> vì không mang tính quy tắc xử sự chung.",
@@ -1712,7 +1791,7 @@
         id: "13", topicId: 4, title: "Bài 13: Quy phạm Pháp luật, Cơ cấu 3 bộ phận & Hiện tượng lách luật",
         quote: "Quy phạm pháp luật là quy tắc xử sự chung, có hiệu lực bắt buộc chung, được áp dụng lặp đi lặp lại nhiều lần đối với cơ quan, tổ chức, cá nhân trong phạm vi cả nước hoặc đơn vị hành chính nhất định, do cơ quan nhà nước, người có thẩm quyền ban hành và được Nhà nước bảo đảm thực hiện.",
         bodyHtml: `
-          <div class="section-heading">I. Cơ cấu 03 bộ phận của Quy phạm Pháp luật thông thường</div>
+          <div class="section-heading">I. Cơ cấu 03 bộ phận của Quy phạm Pháp luật thông thường (Câu 37/61c)</div>
           <div class="table-wrap">
             <table class="acad-table">
               <thead><tr><th>Bộ phận</th><th>Câu hỏi nhận diện</th><th>Phân loại &amp; Vai trò cốt lõi</th></tr></thead>
@@ -1724,7 +1803,7 @@
             </table>
           </div>
           <div class="analysis-block">
-            <h4>Giải đáp bẫy: Quy phạm PL vs Điều luật &amp; Hiện tượng Lách luật</h4>
+            <h4>Giải đáp bẫy: Quy phạm PL vs Điều luật &amp; Hiện tượng Lách luật (Câu 38/61c)</h4>
             <p>• <strong>Không phải mọi QPPL đều đủ 3 bộ phận:</strong> Các quy phạm định nghĩa, quy phạm nguyên tắc thường không có chế tài. Một điều luật có thể chứa nhiều QPPL, hoặc một QPPL nằm rải rác ở nhiều điều luật khác nhau (trình bày trực tiếp, viện dẫn hoặc mẫu).<br>
             • <strong>Phân biệt Lách luật vs Vi phạm pháp luật:</strong> <em>Vi phạm pháp luật</em> là làm trái trực tiếp quy định của luật; còn <em>Lách luật</em> là hành vi lợi dụng kẽ hở kỹ thuật lập pháp để <strong>hợp pháp về mặt hình thức câu chữ nhưng trái với tinh thần, mục đích điều chỉnh của luật</strong> (VD: ký hợp đồng giả cách, chia nhỏ giá trị giao dịch để né thuế/đấu thầu).</p>
           </div>
@@ -1733,7 +1812,7 @@
           legal: "Bóc tách <strong>Khoản 1 Điều 173 BLHS 2015</strong>: <em>'Người nào trộm cắp tài sản của người khác trị giá từ 2 triệu đồng đến dưới 50 triệu đồng...'</em> (<strong>Giả định</strong> + ẩn <strong>Quy định cấm</strong>) ➔ <em>'thì bị phạt cải tạo không giam giữ đến 3 năm hoặc phạt tù từ 6 tháng đến 3 năm'</em> (<strong>Chế tài</strong>).",
           student: "Sinh viên thường tưởng 'Chế tài' là bộ phận quan trọng nhất, nhưng thực tế <strong>Quy định</strong> mới là linh hồn của QPPL vì nó chỉ dẫn cách xử sự đúng cho đại đa số người dân."
         },
-        trap: "<strong>Bẫy Câu 50 đề cương:</strong> Nhận định <em>'Chế tài là biện pháp quan trọng nhất, hiệu quả nhất để bảo đảm thực hiện pháp luật'</em> ➔ <strong>SAI</strong>. Giáo dục, thuyết phục mới là cơ bản, bền vững nhất; chế tài chỉ là biện pháp cuối cùng.",
+        trap: "<strong>Bẫy Câu 50/80c:</strong> Nhận định <em>'Chế tài là biện pháp quan trọng nhất, hiệu quả nhất để bảo đảm thực hiện pháp luật'</em> ➔ <strong>SAI</strong>. Giáo dục, thuyết phục mới là cơ bản, bền vững nhất; chế tài chỉ là biện pháp cuối cùng.",
         thinking: {
           question: "Tại sao trên thực tế, bộ phận chế tài của các quy phạm pháp luật thường được thiết kế theo khung (tương đối dứt khoát, VD: phạt tù từ 6 tháng đến 3 năm) thay vì một mức cố định duy nhất?",
           hint1: "Hai người cùng trộm 5 triệu đồng nhưng một người phạm tội lần đầu vì hoàn cảnh khó khăn, người kia tái phạm nguy hiểm.",
@@ -1759,25 +1838,30 @@
               </tbody>
             </table>
           </div>
-          <div class="section-heading">II. Xây dựng Pháp luật &amp; Bảng so sánh Tập hợp hóa vs Pháp điển hóa</div>
+          <div class="section-heading">II. Xây dựng Pháp luật &amp; Bảng so sánh Tập hợp hóa vs Pháp điển hóa (Nội dung &amp; Hình thức)</div>
           <div class="analysis-block">
-            <p><strong>Xây dựng pháp luật</strong> (nghĩa rộng: toàn bộ quá trình nhận thức nhu cầu, soạn thảo, thông qua, công bố; nghĩa hẹp: hoạt động ban hành VBQPPL của cơ quan có thẩm quyền) phải tuân thủ các nguyên tắc cốt lõi như <em>nguyên tắc dân chủ</em> và <em>nguyên tắc khách quan</em>.</p>
+            <p><strong>Xây dựng pháp luật</strong> (nghĩa rộng: toàn bộ quá trình nhận thức nhu cầu, soạn thảo, thông qua, công bố; nghĩa hẹp: hoạt động ban hành VBQPPL của cơ quan có thẩm quyền) phải tuân thủ các nguyên tắc cốt lõi như <em>nguyên tắc dân chủ</em> (ban hành bởi cơ quan đại diện do dân bầu hoặc trưng cầu ý dân, công khai dự thảo, lấy ý kiến rộng rãi và thực sự lắng nghe nhân dân) và <em>nguyên tắc khách quan</em> (xuất phát từ đời sống thực tiễn, đánh giá tác động chính sách RIA, chống duy ý chí).</p>
           </div>
           <div class="table-wrap">
             <table class="acad-table">
-              <thead><tr><th>Tiêu chí</th><th>Tập hợp hóa</th><th>Pháp điển hóa</th></tr></thead>
+              <thead><tr><th>Tiêu chí (Câu 43/61c)</th><th>Tập hợp hóa</th><th>Pháp điển hóa về Hình thức</th><th>Pháp điển hóa về Nội dung</th></tr></thead>
               <tbody>
-                <tr><td>Chủ thể thực hiện</td><td>Mọi cơ quan, tổ chức, cá nhân đều có thể làm.</td><td><strong>Chỉ cơ quan nhà nước có thẩm quyền</strong>.</td></tr>
-                <tr><td>Nội dung tác động</td><td>Chỉ sắp xếp lại theo chủ đề/thời gian, <strong>không làm thay đổi nội dung QPPL</strong>.</td><td>Rà soát, loại bỏ chồng chéo, sửa đổi, bổ sung và <strong>ban hành bộ luật/văn bản mới</strong>.</td></tr>
+                <tr><td>Chủ thể thực hiện</td><td>Mọi cơ quan, tổ chức, cá nhân đều có thể làm.</td><td><strong>Cơ quan nhà nước có thẩm quyền</strong>.</td><td><strong>Cơ quan nhà nước có thẩm quyền</strong> (Quốc hội, Chính phủ...).</td></tr>
+                <tr><td>Nội dung tác động</td><td>Chỉ sắp xếp lại theo chủ đề/thời gian, <strong>không làm thay đổi nội dung QPPL</strong>.</td><td>Tập hợp, sắp xếp các quy định đang có hiệu lực thành <strong>Bộ pháp điển theo chủ đề</strong>, chỉ chỉnh sửa kỹ thuật, giữ nguyên nội dung pháp lý.</td><td>Rà soát, sửa đổi, loại bỏ quy định lỗi thời, bổ sung quy định mới để <strong>tạo ra một VBQPPL mới hoàn chỉnh (Bộ luật)</strong>.</td></tr>
               </tbody>
             </table>
           </div>
+          <div class="analysis-block" style="border-left-color:var(--gold);">
+            <h4>Mục đích &amp; 05 ý nghĩa cốt lõi của Hệ thống hóa pháp luật (Câu 59/80c)</h4>
+            <p>• <strong>Mục đích:</strong> Sắp xếp các quy định pháp luật tản mạn theo trật tự khoa học phục vụ tra cứu, áp dụng và phát hiện khuyết điểm của hệ thống pháp luật hiện hành.<br>
+            • <strong>05 ý nghĩa:</strong> (1) Xây dựng hệ thống pháp luật đồng bộ, thống nhất, khả thi, công khai, minh bạch; (2) Khắc phục tình trạng chồng chéo, mâu thuẫn, "lỗ hổng" pháp luật; (3) Giúp cơ quan áp dụng pháp luật dễ tìm kiếm, lựa chọn đúng quy phạm; (4) Giúp công dân dễ tiếp cận, nhận thức và tự giác thực hiện đúng pháp luật; (5) Tạo điều kiện thuận lợi cho nghiên cứu khoa học và tuyên truyền, giáo dục pháp luật.</p>
+          </div>
         `,
         examples: {
-          legal: "Nhà xuất bản in cuốn 'Tuyển tập các văn bản pháp luật về Đất đai' là <strong>Tập hợp hóa</strong>; Quốc hội rà soát và ban hành <strong>Bộ luật Dân sự 2015</strong> hoàn chỉnh là <strong>Pháp điển hóa</strong>.",
+          legal: "Nhà xuất bản in cuốn 'Tuyển tập các văn bản pháp luật về Đất đai' là <strong>Tập hợp hóa</strong>; Bộ Tư pháp chủ trì xây dựng <strong>Bộ pháp điển Việt Nam</strong> theo 45 chủ đề là <strong>Pháp điển hóa về hình thức</strong>; Quốc hội rà soát và ban hành <strong>Bộ luật Dân sự 2015</strong> hoàn chỉnh là <strong>Pháp điển hóa về nội dung</strong>.",
           student: "Hai căn cứ cơ bản để phân định các ngành luật trong hệ thống pháp luật là: <strong>Đối tượng điều chỉnh</strong> (nhóm QHXH) và <strong>Phương pháp điều chỉnh</strong> (mệnh lệnh quyền uy hay bình đẳng thỏa thuận)."
         },
-        trap: "<strong>Bẫy nhận định:</strong> <em>'Mọi cá nhân, tổ chức đều có quyền thực hiện pháp điển hóa pháp luật'</em> ➔ <strong>SAI</strong>. Cá nhân chỉ có thể Tập hợp hóa; Pháp điển hóa là thẩm quyền riêng của cơ quan nhà nước.",
+        trap: "<strong>Bẫy nhận định:</strong> <em>'Mọi cá nhân, tổ chức đều có quyền thực hiện pháp điển hóa pháp luật'</em> ➔ <strong>SAI</strong>. Cá nhân chỉ có thể Tập hợp hóa; Pháp điển hóa (cả nội dung lẫn hình thức) là thẩm quyền riêng của cơ quan nhà nước.",
         thinking: {
           question: "Tại sao hệ thống ngành luật (Dân sự, Hình sự, Hành chính...) lại mang tính khách quan chứ không phải do nhà nước thích chia thế nào thì chia?",
           hint1: "Các nhóm quan hệ xã hội (mua bán tài sản, quản lý hành chính, hôn nhân...) có đặc thù tự thân khác nhau không?",
@@ -1786,7 +1870,7 @@
         },
         quickCheck: [
           { q: "3 cấp độ cấu thành hình thức bên trong của hệ thống pháp luật từ nhỏ đến lớn là:", options: ["Quy phạm ➔ Chế định ➔ Ngành luật", "Ngành luật ➔ Chế định ➔ Quy phạm", "Hiến pháp ➔ Luật ➔ Nghị định"], answer: 0, explain: "Quy phạm là tế bào nhỏ nhất hợp thành Chế định, các Chế định hợp thành Ngành luật." },
-          { q: "Hình thức hệ thống hóa nào làm thay đổi nội dung và tạo ra văn bản QPPL mới hoàn chỉnh?", options: ["Tập hợp hóa", "Pháp điển hóa", "Công bố văn bản"], answer: 1, explain: "Pháp điển hóa do cơ quan có thẩm quyền thực hiện nhằm rà soát và ban hành văn bản mới." }
+          { q: "Hình thức hệ thống hóa nào làm thay đổi nội dung và tạo ra văn bản QPPL mới hoàn chỉnh (Bộ luật)?", options: ["Tập hợp hóa", "Pháp điển hóa về nội dung", "Pháp điển hóa về hình thức"], answer: 1, explain: "Pháp điển hóa về nội dung do cơ quan có thẩm quyền thực hiện nhằm rà soát, sửa đổi và ban hành văn bản mới." }
         ]
       },
 
@@ -1795,7 +1879,7 @@
         id: "15", topicId: 5, title: "Bài 15: Quan hệ Pháp luật, Cấu thành & Sự kiện Pháp lý",
         quote: "Quan hệ pháp luật là quan hệ xã hội được quy phạm pháp luật điều chỉnh, trong đó các bên tham gia có các quyền chủ thể và nghĩa vụ pháp lý được Nhà nước bảo đảm thực hiện.",
         bodyHtml: `
-          <div class="section-heading">I. Cấu thành 03 yếu tố của Quan hệ Pháp luật</div>
+          <div class="section-heading">I. Cấu thành 03 yếu tố của Quan hệ Pháp luật (Câu 44–46/61c)</div>
           <div class="analysis-block">
             <h4>1. Chủ thể Quan hệ pháp luật (Cập nhật Điều 74 BLDS 2015)</h4>
             <p>Để trở thành chủ thể độc lập, cá nhân/tổ chức phải có <strong>Năng lực chủ thể</strong> gồm: <strong>Năng lực pháp luật</strong> (khả năng hưởng quyền và gánh nghĩa vụ theo luật định — với cá nhân có từ khi sinh ra) và <strong>Năng lực hành vi</strong> (khả năng bằng hành vi của mình xác lập, thực hiện quyền và nghĩa vụ — phát sinh dần theo độ tuổi và khả năng nhận thức).</p>
@@ -1803,10 +1887,10 @@
           </div>
           <div class="analysis-block">
             <h4>2. Nội dung &amp; 3. Khách thể của Quan hệ pháp luật</h4>
-            <p>• <strong>Nội dung:</strong> Gồm <em>Quyền chủ thể</em> (khả năng xử sự theo cách luật cho phép) và <em>Nghĩa vụ pháp lý</em> (sự bắt buộc phải xử sự để đáp ứng quyền của bên kia).<br>
+            <p>• <strong>Nội dung:</strong> Gồm <em>Quyền chủ thể</em> (03 quyền năng: tự mình xử sự theo luật; yêu cầu bên kia thực hiện hoặc kiềm chế; yêu cầu CQNN có thẩm quyền bảo vệ) và <em>Nghĩa vụ pháp lý</em> (sự bắt buộc phải xử sự để đáp ứng quyền của bên kia và gánh chịu trách nhiệm pháp lý nếu vi phạm).<br>
             • <strong>Khách thể:</strong> Là những <em>lợi ích vật chất, tinh thần</em> hoặc giá trị xã hội mà các chủ thể hướng tới khi tham gia quan hệ pháp luật.</p>
           </div>
-          <div class="section-heading">II. Sự kiện Pháp lý (Phân loại theo dấu hiệu ý chí)</div>
+          <div class="section-heading">II. Sự kiện Pháp lý (Phân loại theo dấu hiệu ý chí — Câu 47/61c)</div>
           <div class="table-wrap">
             <table class="acad-table">
               <thead><tr><th>Loại Sự kiện pháp lý</th><th>Đặc điểm cốt lõi</th><th>Ví dụ điển hình</th></tr></thead>
@@ -1818,7 +1902,7 @@
           </div>
         `,
         examples: {
-          legal: "Trong hợp đồng mua bán xe máy giữa A và B: <strong>Chủ thể</strong> là A và B; <strong>Nội dung</strong> là quyền nhận xe/nghĩa vụ trả tiền của B và ngược lại; <strong>Khách thể</strong> là lợi ích vật chất (quyền sở hữu xe máy và khoản tiền).",
+          legal: "Trong hợp đồng mua bán xe máy giữa A và B: <strong>Chủ thể</strong> là A và B; <strong>Nội dung</strong> là quyền nhận xe/nghĩa vụ trả tiền của B và ngược lại; <strong>Khách thể</strong> là lợi ích vật chất song vụ (quyền sở hữu xe máy và khoản tiền thanh toán).",
           student: "Một em bé 1 tuổi được ông nội để lại di chúc thừa kế căn nhà: em bé đã có <strong>Năng lực pháp luật</strong> để hưởng thừa kế, nhưng chưa có <strong>Năng lực hành vi</strong> nên cha mẹ là người đại diện thực hiện."
         },
         trap: "<strong>Bẫy BLDS 2015:</strong> Nếu thi vấn đáp nói 'Hộ gia đình và Tổ hợp tác là chủ thể độc lập của QHPL dân sự' là <strong>SAI kiến thức thực định</strong> (kiến thức cũ của BLDS 2005). Hiện nay chỉ còn Cá nhân và Pháp nhân.",
@@ -1837,7 +1921,7 @@
         id: "16", topicId: 5, title: "Bài 16: Thực hiện Pháp luật, Áp dụng Pháp luật & Cơ chế điều chỉnh PL",
         quote: "Thực hiện pháp luật là quá trình hoạt động có mục đích làm cho những quy định của pháp luật đi vào cuộc sống, trở thành hành vi thực tế hợp pháp của các chủ thể pháp luật.",
         bodyHtml: `
-          <div class="section-heading">I. Bảng đối chiếu 04 hình thức Thực hiện Pháp luật</div>
+          <div class="section-heading">I. Bảng đối chiếu 04 hình thức Thực hiện Pháp luật (Câu 48–52/61c)</div>
           <div class="table-wrap">
             <table class="acad-table">
               <thead><tr><th>Hình thức</th><th>Tính chất hành vi</th><th>Loại QPPL tương ứng</th><th>Chủ thể thực hiện</th></tr></thead>
@@ -1853,18 +1937,18 @@
             <h4>4 trường hợp cần Áp dụng PL, 4 giai đoạn ADPL &amp; Giải thích Pháp luật</h4>
             <p>• <strong>4 trường hợp ADPL:</strong> (1) Cần truy cứu trách nhiệm pháp lý/cưỡng chế; (2) Quyền, nghĩa vụ không mặc nhiên phát sinh nếu thiếu quyết định NN (cấp giấy kết hôn, bằng lái); (3) Xảy ra tranh chấp các bên không tự giải quyết được; (4) Nhà nước kiểm tra, giám sát hoặc xác nhận sự kiện pháp lý.<br>
             • <strong>4 giai đoạn ADPL:</strong> Phân tích tình tiết vụ việc ➔ Lựa chọn QPPL &amp; làm sáng tỏ nội dung ➔ Ban hành văn bản áp dụng PL ➔ Tổ chức thi hành.<br>
-            • <strong>Giải thích pháp luật:</strong> Gồm giải thích <em>chính thức</em> (có giá trị bắt buộc; ở VN thuộc thẩm quyền <strong>Ủy ban Thường vụ Quốc hội</strong> theo Khoản 2 Điều 74 HP 2013; và giải thích thực tiễn xét xử của TANDTC qua án lệ) và giải thích <em>không chính thức</em> (nhà khoa học, luật sư, giảng viên).</p>
+            • <strong>Giải thích pháp luật:</strong> Gồm giải thích <em>chính thức</em> (có giá trị bắt buộc; ở VN thuộc thẩm quyền <strong>Ủy ban Thường vụ Quốc hội</strong> theo Khoản 2 Điều 74 HP 2013; và giải thích thực tiễn xét xử của TANDTC qua án lệ) và giải thích <em>không chính thức</em> (nhà khoa học, luật sư, giảng viên — không có giá trị bắt buộc pháp lý nhưng có giá trị tham khảo học thuật cao).</p>
           </div>
           <div class="section-heading">II. Điều chỉnh Pháp luật, Cơ chế điều chỉnh PL &amp; Áp dụng tương tự pháp luật</div>
           <div class="analysis-block" style="border-left-color:var(--gold);">
-            <h4>Cơ chế điều chỉnh pháp luật (04 yếu tố) &amp; Quy tắc Áp dụng tương tự (Chương XVIII Giáo trình ĐHLHN)</h4>
+            <h4>Cơ chế điều chỉnh pháp luật (04 yếu tố) &amp; Quy tắc Áp dụng tương tự (Chương XVIII Giáo trình)</h4>
             <p>• <strong>Cơ chế điều chỉnh pháp luật</strong> là hệ thống thống nhất các phương tiện pháp lý tác động lên quan hệ xã hội, vận hành qua <strong>04 mắt xích</strong>: (1) <em>Quy phạm pháp luật</em> (tiền đề định hướng hành vi) ➔ (2) <em>Quan hệ pháp luật</em> (chuyển hóa quy tắc chung thành quyền, nghĩa vụ cụ thể thông qua sự kiện pháp lý) ➔ (3) <em>Hành vi thực hiện pháp luật</em> của các chủ thể ➔ (4) <em>Văn bản áp dụng pháp luật</em> (cá biệt hóa quyền, nghĩa vụ hoặc chế tài khi cần thiết).<br>
             • <strong>Áp dụng tương tự pháp luật:</strong> Khi phát sinh vụ việc thuộc phạm vi điều chỉnh của pháp luật nhưng chưa có quy phạm trực tiếp điều chỉnh, cơ quan có thẩm quyền vận dụng <em>Áp dụng tương tự quy phạm pháp luật</em> (dùng QPPL điều chỉnh vụ việc khác có tính chất tương tự) hoặc <em>Áp dụng tương tự pháp luật</em> (dựa vào nguyên tắc chung, lẽ công bằng — Điều 6 BLDS 2015). <strong>Nguyên tắc cấm:</strong> Tuyệt đối <em>không áp dụng tương tự</em> trong Luật Hình sự và Luật Hành chính (vì chỉ có tội khi luật quy định rõ).</p>
           </div>
         `,
         examples: {
           legal: "Theo <strong>Khoản 2 Điều 74 Hiến pháp 2013</strong>, Ủy ban Thường vụ Quốc hội là cơ quan duy nhất có thẩm quyền giải thích chính thức Hiến pháp, luật, pháp lệnh.",
-          student: "Sinh viên đội mũ bảo hiểm khi đi xe máy là <em>Thi hành PL</em>; không vượt đèn đỏ là <em>Tuân thủ PL</em>; đăng ký bầu cử khi đủ 18 tuổi là <em>Sử dụng PL</em>; Trưởng phòng Đào tạo ký quyết định công nhận tốt nghiệp là <em>Áp dụng PL</em>."
+          student: "Sinh viên đội mũ bảo hiểm khi đi xe máy là <em>Thi hành PL</em>; không vượt đèn đỏ theo <strong>khoản 4 Điều 11 Luật Trật tự, an toàn giao thông đường bộ 2024</strong> là <em>Tuân thủ PL</em>; đăng ký bầu cử khi đủ 18 tuổi là <em>Sử dụng PL</em>; Trưởng phòng Đào tạo ký quyết định công nhận tốt nghiệp là <em>Áp dụng PL</em>."
         },
         trap: "<strong>Bẫy nhận định:</strong> <em>'Mọi chủ thể đều có quyền áp dụng pháp luật'</em> ➔ <strong>SAI</strong>. Công dân chỉ tuân thủ, thi hành, sử dụng pháp luật; chỉ cơ quan nhà nước hoặc người có thẩm quyền mới được Áp dụng pháp luật.",
         thinking: {
@@ -1884,7 +1968,7 @@
         id: "17", topicId: 6, title: "Bài 17: Vi phạm Pháp luật & Trách nhiệm Pháp lý",
         quote: "Vi phạm pháp luật là hành vi trái pháp luật, có lỗi, do chủ thể có năng lực trách nhiệm pháp lý thực hiện, xâm hại các quan hệ xã hội được pháp luật bảo vệ.",
         bodyHtml: `
-          <div class="section-heading">I. 04 Dấu hiệu cơ bản &amp; 04 Yếu tố cấu thành Vi phạm Pháp luật</div>
+          <div class="section-heading">I. 04 Dấu hiệu cơ bản &amp; 04 Yếu tố cấu thành Vi phạm Pháp luật (Câu 53–55/61c)</div>
           <div class="analysis-block">
             <h4>04 dấu hiệu nhận diện Vi phạm pháp luật</h4>
             <p>1. <strong>Là hành vi xác định của con người</strong> (hành động hoặc không hành động; ý nghĩ trong đầu chưa biểu hiện ra hành vi thì không phải VPPL).<br>
@@ -1903,7 +1987,7 @@
               </tbody>
             </table>
           </div>
-          <div class="section-heading">II. Trách nhiệm Pháp lý (04 loại) &amp; Hoạt động Truy cứu TNPL</div>
+          <div class="section-heading">II. Trách nhiệm Pháp lý (04 loại) &amp; Hoạt động Truy cứu TNPL (Câu 56, 57/61c)</div>
           <div class="table-wrap">
             <table class="acad-table">
               <thead><tr><th>Loại Trách nhiệm PL</th><th>Cơ sở phát sinh</th><th>Chủ thể áp dụng</th><th>Chế tài đặc trưng</th></tr></thead>
@@ -1921,10 +2005,10 @@
           </div>
         `,
         examples: {
-          legal: "A lái xe vượt ẩu tông bị thương B ở mức thương tật 65%: A có thể vừa phải chịu <strong>Trách nhiệm hình sự</strong> (phạt tù) trước Nhà nước, vừa chịu <strong>Trách nhiệm dân sự</strong> (bồi thường viện phí, tổn thất tinh thần cho B).",
+          legal: "Theo <strong>điểm a khoản 6 Điều 7 Nghị định 168/2024/NĐ-CP</strong> (hiệu lực từ 01/01/2025, thay thế NĐ 100/2019), người điều khiển xe mô tô có nồng độ cồn chưa vượt quá 50 mg/100 ml máu hoặc 0,25 mg/1 lít khí thở bị phạt tiền từ <strong>2.000.000 – 3.000.000 đồng</strong> và trừ 04 điểm GPLX (Trách nhiệm hành chính). Nếu vượt ẩu tông bị thương người khác ở mức thương tật 65% thì vừa chịu <strong>Trách nhiệm hình sự</strong> vừa chịu <strong>Trách nhiệm dân sự</strong>.",
           student: "Một người bị bệnh tâm thần mất khả năng nhận thức đập phá xe máy người khác là hành vi trái pháp luật nhưng <strong>KHÔNG phải vi phạm pháp luật</strong> vì không có lỗi và không có năng lực trách nhiệm pháp lý."
         },
-        trap: "<strong>Bẫy BLHS 2015:</strong> Không phải mọi pháp nhân đều chịu trách nhiệm hình sự; chỉ <strong>pháp nhân thương mại</strong> mới chịu TNHS đối với một số tội danh quy định tại Điều 76 BLHS 2015.",
+        trap: "<strong>Bẫy BLHS 2015 &amp; Cập nhật 2025:</strong> (1) Không phải mọi pháp nhân đều chịu trách nhiệm hình sự; chỉ <strong>pháp nhân thương mại</strong> mới chịu TNHS theo Điều 76 BLHS 2015. (2) Khi lấy ví dụ xử phạt giao thông, hãy dẫn <strong>Nghị định 168/2024/NĐ-CP</strong> và <strong>Luật Trật tự, an toàn giao thông đường bộ 2024</strong> (không dẫn NĐ 100/2019 hay Luật GTĐB 2008 đã hết hiệu lực).",
         thinking: {
           question: "Phân biệt nhanh 'Vô ý vì quá tự tin' và 'Vô ý do cẩu thả'?",
           hint1: "Một bên có thấy trước hậu quả nhưng tin chắc không xảy ra; bên kia thì sao?",
@@ -1937,10 +2021,10 @@
         ]
       },
       {
-        id: "18", topicId: 6, title: "Bài 18: Ý thức Pháp luật, Pháp chế XHCN & Trật tự Pháp luật",
+        id: "18", topicId: 6, title: "Bài 18: Ý thức Pháp luật, Giáo dục PL, Pháp chế XHCN & Trật tự Pháp luật",
         quote: "Ý thức pháp luật là tổng thể những học thuyết, tư tưởng, quan điểm, quan niệm, tình cảm, thái độ của con người đối với pháp luật hiện hành, pháp luật đã qua và pháp luật cần phải có, cũng như đối với hành vi hợp pháp hay bất hợp pháp của các chủ thể.",
         bodyHtml: `
-          <div class="section-heading">I. Cấu trúc 02 cấp độ của Ý thức Pháp luật</div>
+          <div class="section-heading">I. Cấu trúc 02 cấp độ của Ý thức Pháp luật &amp; Giáo dục Pháp luật (Câu 58–61/61c)</div>
           <div class="table-wrap">
             <table class="acad-table">
               <thead><tr><th>Bộ phận</th><th>Đặc điểm</th><th>Vai trò</th></tr></thead>
@@ -1950,11 +2034,17 @@
               </tbody>
             </table>
           </div>
-          <div class="section-heading">II. 05 nhóm biện pháp nâng cao Ý thức Pháp luật ở Việt Nam hiện nay</div>
           <div class="analysis-block">
-            <p>1. <strong>Hoàn thiện hệ thống pháp luật:</strong> Minh bạch, khả thi, sát thực tiễn để dân dễ hiểu, dễ làm theo.<br>2. <strong>Tổ chức thực hiện và áp dụng pháp luật nghiêm minh, công bằng:</strong> Xử lý "không có vùng cấm" để củng cố niềm tin pháp lý.<br>3. <strong>Đẩy mạnh phổ biến, giáo dục pháp luật (PBGDPL):</strong> Đa dạng hóa hình thức, ứng dụng chuyển đổi số, mạng xã hội.<br>4. <strong>Phát triển kinh tế – xã hội, nâng cao dân trí:</strong> Tạo nền tảng vật chất và văn hóa để người dân tôn trọng pháp luật.<br>5. <strong>Mở rộng dân chủ, giám sát xã hội và đề cao sự nêu gương của cán bộ, công chức.</strong></p>
+            <h4>Giáo dục pháp luật (03 mục đích &amp; nguyên tắc) + 05 nhóm biện pháp nâng cao Ý thức Pháp luật</h4>
+            <p>• <strong>Giáo dục pháp luật (Câu 79/80c):</strong> Là quá trình tác động có hệ thống, có mục đích và thường xuyên tới nhận thức con người nhằm đạt <strong>03 mục đích</strong>: (1) Nâng cao nhận thức, hiểu biết pháp lý; (2) Khơi dậy tình cảm, niềm tin, thái độ đúng đắn với pháp luật; (3) Hình thành thói quen cư xử hợp pháp tích cực — cần gắn GDPL trong nhà trường với gia đình, cộng đồng và truyền thống văn hóa tốt đẹp của dân tộc.<br>
+            • <strong>05 nhóm biện pháp nâng cao Ý thức Pháp luật ở Việt Nam hiện nay (Câu 61/61c):</strong><br>
+            1. <strong>Hoàn thiện hệ thống pháp luật:</strong> Minh bạch, khả thi, sát thực tiễn để dân dễ hiểu, dễ làm theo.<br>
+            2. <strong>Tổ chức thực hiện và áp dụng pháp luật nghiêm minh, công bằng:</strong> Xử lý "không có vùng cấm" để củng cố niềm tin pháp lý.<br>
+            3. <strong>Đẩy mạnh phổ biến, giáo dục pháp luật (PBGDPL):</strong> Đa dạng hóa hình thức (Điều 11 Luật PBGDPL: báo chí, công báo, mạng xã hội, thi tìm hiểu PL, trợ giúp pháp lý, hòa giải cơ sở, tủ sách pháp luật...).<br>
+            4. <strong>Phát triển kinh tế – xã hội, nâng cao dân trí:</strong> Tạo nền tảng vật chất và văn hóa để người dân tôn trọng pháp luật.<br>
+            5. <strong>Mở rộng dân chủ, giám sát xã hội và đề cao sự nêu gương của cán bộ, công chức.</strong></p>
           </div>
-          <div class="section-heading">III. Pháp chế Xã hội chủ nghĩa &amp; Trật tự Pháp luật (Chương XXII Giáo trình ĐHLHN)</div>
+          <div class="section-heading">II. Pháp chế Xã hội chủ nghĩa &amp; Trật tự Pháp luật (Chương XXII Giáo trình ĐH Luật Hà Nội)</div>
           <div class="analysis-block" style="border-left-color:var(--navy);">
             <h4>Định nghĩa, 04 yêu cầu của Pháp chế XHCN &amp; Phân biệt với Trật tự pháp luật</h4>
             <p>• <strong>Pháp chế XHCN</strong> là chế độ đặc biệt của đời sống chính trị – xã hội, trong đó tất cả các cơ quan nhà nước, tổ chức kinh tế, tổ chức xã hội, nhân viên nhà nước và mọi công dân đều phải <strong>tôn trọng và thực hiện pháp luật một cách nghiêm chỉnh, triệt để và chính xác</strong>.<br>
@@ -1966,7 +2056,7 @@
           legal: "Quá trình lấy ý kiến nhân dân toàn quốc đối với Dự thảo Luật Đất đai (sửa đổi) vừa nâng cao chất lượng đạo luật vừa là hình thức giáo dục, nâng cao ý thức pháp luật trực tiếp.",
           student: "Sinh viên luật không chỉ cần giỏi Hệ tư tưởng pháp luật (thuộc điều luật) mà còn phải rèn luyện Tâm lý pháp luật tích cực (niềm tin vào công lý, tôn trọng luật từ việc nhỏ như không đi ngược chiều)."
         },
-        trap: "<strong>Bẫy Câu 61/80:</strong> Khi thi vấn đáp câu giải pháp nâng cao ý thức pháp luật, tuyệt đối không chỉ nói mỗi 'tuyên truyền pháp luật' mà phải trình bày đủ <strong>5 nhóm biện pháp đồng bộ</strong>.",
+        trap: "<strong>Bẫy Câu 61/61c (Câu 80/80c):</strong> Khi thi vấn đáp câu giải pháp nâng cao ý thức pháp luật, tuyệt đối không chỉ chép mỗi Điều 11 Luật PBGDPL ('tuyên truyền pháp luật') mà phải trình bày đủ <strong>5 nhóm biện pháp đồng bộ</strong>.",
         thinking: {
           question: "Giữa Pháp luật và Ý thức pháp luật có mối quan hệ tác động qua lại như thế nào?",
           hint1: "Ý thức pháp luật là tiền đề tư tưởng cho hoạt động nào? Ngược lại pháp luật rõ ràng sẽ giúp gì cho ý thức?",
@@ -1989,7 +2079,7 @@
         { q: "Phân tích ý nghĩa của việc nhận thức đúng mối quan hệ biện chứng giữa Nhà nước và Xã hội (Câu 1/61c).", keys: ["cơ sở hạ tầng", "kiến trúc thượng tầng", "xã hội quyết định", "độc lập tương đối", "duy ý chí", "giám sát"], model: "Dựa trên chủ nghĩa duy vật lịch sử (CSHT quyết định KTTT): Xã hội có trước, quyết định Nhà nước; Nhà nước có tính độc lập tương đối tác động trở lại. 4 ý nghĩa: (1) Định vị NN phục vụ, không đứng trên xã hội; (2) Tránh 2 thái cực: toàn trị duy ý chí vs buông lỏng vô chính phủ; (3) Cơ sở để nhân dân, báo chí giám sát quyền lực công; (4) Hiện thực hóa bản chất vì dân." }
       ],
       "2": [
-        { q: "Phân tích các tiêu chí phân định đơn vị hành chính theo pháp luật Việt Nam HIỆN HÀNH (Lex lata) và nêu quan điểm cá nhân (Câu 2/61c).", keys: ["điều 110", "1211/2016", "27/2022", "35/2023", "76/2025", "dân số quy đổi", "diện tích", "đặc thù"], model: "Căn cứ hiện hành (Lex lata): Điều 110 HP 2013, NQ 1211/2016 sửa đổi bởi NQ 27/2022, NQ 35/2023 và NQ 76/2025/UBTVQH15 (15/4/2025) — tuyệt đối không dẫn NĐ 307/2025 ảo. 4 nhóm tiêu chí thang điểm 100: (1) Quy mô dân số (tính dân số quy đổi qua VNeID); (2) Diện tích tự nhiên; (3) Trình độ KT-XH, tách bạch đô thị–nông thôn, chỉ số DTI; (4) Yếu tố đặc thù (biên giới, hải đảo, di sản). Quan điểm cá nhân: tránh cơ học hóa xóa bản sắc, xử lý trụ sở dôi dư, chuyển đổi số toàn trình." },
+        { q: "Phân tích các tiêu chí phân định đơn vị hành chính theo pháp luật Việt Nam HIỆN HÀNH (Lex lata) và nêu quan điểm cá nhân (Câu 2/61c).", keys: ["điều 110", "203/2025", "2 cấp", "112/2025", "307/2025", "dân số quy đổi", "diện tích", "đặc thù"], model: "Căn cứ hiện hành (Lex lata): Điều 110 HP 2013 sửa đổi bởi NQ 203/2025/QH15 (ĐVHC 2 cấp: tỉnh, thành phố trực thuộc TW; xã, phường, đặc khu; cấp huyện kết thúc hoạt động từ 01/7/2025), Luật Tổ chức CQĐP số 72/2025/QH15, NQ 112/2025/UBTVQH15 về tiêu chuẩn ĐVHC (hiệu lực 01/01/2026, thay NQ 1211/2016) và NĐ 307/2025/NĐ-CP về phân loại ĐVHC. 4 nhóm tiêu chí phân loại theo NĐ 307/2025/NĐ-CP (thang điểm 100): (1) Quy mô dân số (tính dân số quy đổi qua VNeID); (2) Diện tích tự nhiên; (3) Trình độ KT-XH, tách bạch đô thị–nông thôn, chỉ số DTI; (4) Yếu tố đặc thù (biên giới, hải đảo, di sản). Quan điểm cá nhân: tránh cơ học hóa xóa bản sắc, xử lý trụ sở dôi dư, chuyển đổi số toàn trình." },
         { q: "Phân biệt 'Nhà nước' với 'Quốc gia' và phân tích nội dung thực hiện chủ quyền quốc gia (Câu 3/61c).", keys: ["4 yếu tố", "lãnh thổ", "đối nội", "đối ngoại", "tối cao", "độc lập", "hiến chương"], model: "Quốc gia gồm 4 yếu tố (lãnh thổ xác định, dân cư ổn định, chính phủ có chủ quyền, năng lực quan hệ quốc tế); Nhà nước chỉ là bộ máy quyền lực công đại diện Quốc gia. Chủ quyền quốc gia gồm: Tối cao trong đối nội và Độc lập, tự quyết, bình đẳng trong đối ngoại (tôn trọng Hiến chương LHQ)." }
       ],
       "3": [
@@ -2048,7 +2138,7 @@
 
     const FLASHCARDS = [
       { front: "Bẫy kinh điển: 'Nhà nước ra đời nhằm điều hòa mâu thuẫn giai cấp'. Đúng hay Sai?", back: "<strong>SAI.</strong> Theo Ph. Ăngghen & Giáo trình ĐH Luật HN, nhà nước ra đời chính vì mâu thuẫn giai cấp <strong>không thể điều hòa</strong>, nhằm giữ xung đột trong vòng 'trật tự' có lợi cho giai cấp thống trị." },
-      { front: "Bẫy thực định (Câu 2): Văn bản HIỆN HÀNH quy định tiêu chí phân định ĐVHC là gì? (Tránh Nghị định 307/2025 ảo!)", back: "<strong>Điều 110 HP 2013</strong> (3 cấp Tỉnh-Huyện-Xã), <strong>NQ 1211/2016/UBTVQH13</strong> (sửa đổi bởi <strong>NQ 27/2022/UBTVQH15</strong>) và <strong>NQ 35/2023/UBTVQH15</strong>. Định hướng chính quyền 2 cấp chỉ đặt ở phần Quan điểm cá nhân (<em>Lex ferenda</em>)." },
+      { front: "Bẫy thực định (Câu 2): Hiện nay Việt Nam có mấy cấp ĐVHC? Văn bản HIỆN HÀNH nào quy định tiêu chuẩn và phân loại ĐVHC?", back: "<strong>2 cấp</strong> (tỉnh, thành phố trực thuộc TW; xã, phường, đặc khu) theo <strong>Điều 110 HP 2013 sửa đổi bởi NQ 203/2025/QH15</strong>; cấp huyện kết thúc hoạt động từ <strong>01/7/2025</strong>. Tiêu chuẩn ĐVHC: <strong>NQ 112/2025/UBTVQH15</strong> (từ 01/01/2026, thay NQ 1211/2016). Phân loại ĐVHC: <strong>NĐ 307/2025/NĐ-CP</strong>. Nói 'vẫn 3 cấp Tỉnh – Huyện – Xã' là <strong>SAI</strong>." },
       { front: "Bẫy BLDS 2015: Hộ gia đình và Tổ hợp tác có còn là chủ thể độc lập của quan hệ pháp luật dân sự không?", back: "<strong>KHÔNG.</strong> Theo <strong>Điều 74 Bộ luật Dân sự 2015</strong>, chủ thể độc lập của QHPL dân sự chỉ còn <strong>Cá nhân và Pháp nhân</strong>." },
       { front: "Bẫy Nguồn PL: Hợp đồng và Lẽ công bằng có phải là nguồn của pháp luật Việt Nam không?", back: "<strong>KHÔNG.</strong> Việt Nam thừa nhận 3 nguồn cơ bản (VBQPPL, Tập quán pháp, Án lệ) và Điều ước quốc tế. Hợp đồng và Lẽ công bằng (Đ.5, 6 BLDS) chỉ là <em>căn cứ giải quyết vụ việc dân sự</em>." },
       { front: "Bẫy Quy phạm PL: 'Chế tài là biện pháp quan trọng nhất, hiệu quả nhất để bảo đảm thực hiện pháp luật'. Đúng hay Sai?", back: "<strong>SAI.</strong> <strong>Giáo dục, thuyết phục</strong> mới là phương pháp cơ bản, bền vững nhất; chế tài cưỡng chế chỉ là biện pháp bảo đảm cuối cùng." },
@@ -2074,7 +2164,7 @@
     const BANK_61 = [
       // PHẦN I: LÝ LUẬN VỀ NHÀ NƯỚC (C1 – C20)
       { id: "C1", group: "I. Nhà nước", text: "Câu 1: Phân tích ý nghĩa của việc nhận thức đúng mối quan hệ giữa Nhà nước và xã hội.", keys: ["cơ sở hạ tầng", "kiến trúc thượng tầng", "xã hội quyết định", "độc lập tương đối", "duy ý chí", "phục vụ"], barem: "Quan hệ biện chứng (CSHT quyết định KTTT): xã hội quyết định NN, NN có tính độc lập tương đối tác động trở lại. 4 ý nghĩa: định vị NN phục vụ, tránh 2 thái cực (toàn trị duy ý chí vs buông lỏng vô chính phủ), cơ sở xã hội giám sát quyền lực công, hiện thực hóa bản chất vì dân." },
-      { id: "C2", group: "I. Nhà nước", errata: "Đã xóa NĐ 307/2025 ảo", text: "Câu 2: Phân tích các tiêu chí phân định đơn vị hành chính lãnh thổ ở Việt Nam hiện nay và nêu quan điểm cá nhân.", keys: ["điều 110", "1211/2016", "27/2022", "35/2023", "76/2025", "dân số", "diện tích", "đặc thù"], barem: "Căn cứ chuẩn: Điều 110 HP 2013, NQ 1211/2016 (sửa đổi bởi NQ 27/2022), NQ 35/2023 & NQ 76/2025/UBTVQH15. 4 nhóm tiêu chí: Quy mô dân số (gồm dân số quy đổi), Diện tích tự nhiên, Trình độ phát triển KT-XH/ĐVHC trực thuộc, Yếu tố đặc thù. Quan điểm: tránh cơ học hóa, xử lý trụ sở dôi dư, chuyển đổi số toàn trình." },
+      { id: "C2", group: "I. Nhà nước", errata: "Cập nhật ĐVHC 2 cấp (NQ 203/2025/QH15)", text: "Câu 2: Phân tích các tiêu chí phân định đơn vị hành chính lãnh thổ ở Việt Nam hiện nay và nêu quan điểm cá nhân.", keys: ["điều 110", "203/2025", "2 cấp", "112/2025", "307/2025", "dân số", "diện tích", "đặc thù"], barem: "Căn cứ chuẩn: Điều 110 HP 2013 sửa đổi bởi NQ 203/2025/QH15 (ĐVHC 2 cấp từ 01/7/2025), Luật Tổ chức CQĐP 72/2025/QH15, NQ 112/2025/UBTVQH15 (tiêu chuẩn ĐVHC) & NĐ 307/2025/NĐ-CP (phân loại ĐVHC). 4 nhóm tiêu chí: Quy mô dân số (gồm dân số quy đổi), Diện tích tự nhiên, Trình độ phát triển KT-XH/ĐVHC trực thuộc, Yếu tố đặc thù. Quan điểm: tránh cơ học hóa, xử lý trụ sở dôi dư, chuyển đổi số toàn trình." },
       { id: "C3", group: "I. Nhà nước", text: "Câu 3: Phân tích nội dung thực hiện chủ quyền quốc gia của Nhà nước.", keys: ["đối nội", "đối ngoại", "tối cao", "độc lập", "trọn vẹn", "hiến chương"], barem: "Chủ quyền quốc gia là tối cao, độc lập, trọn vẹn, thống nhất: (1) Tối cao trong đối nội (quyết định mọi vấn đề trong lãnh thổ); (2) Độc lập, tự quyết, bình đẳng trong đối ngoại (tôn trọng nguyên tắc Hiến chương LHQ)." },
       { id: "C4", group: "I. Nhà nước", text: "Câu 4: Phân tích sự vận dụng quy luật phát triển của hình thức chính thể tại Việt Nam.", keys: ["quân chủ phong kiến", "1945", "dân chủ cộng hòa", "1976", "cộng hòa xhcn", "quốc hội"], barem: "Tiến trình lịch sử: Quân chủ phong kiến ➔ VN Dân chủ Cộng hòa (1945) ➔ CHXHCN Việt Nam (1976–nay). Đặc trưng: Cộng hòa dân chủ nhân dân mang bản chất XHCN, Quốc hội là cơ quan quyền lực cao nhất do dân bầu." },
       { id: "C5", group: "I. Nhà nước", text: "Câu 5: Phân tích sự phát triển, mở rộng tính xã hội của Nhà nước qua các kiểu nhà nước và liên hệ Việt Nam.", keys: ["tính giai cấp", "tính xã hội", "mở rộng", "thu hẹp", "điều 2", "kinh tế thị trường"], barem: "Quy luật lịch sử: tính xã hội ngày càng mở rộng, tính trấn áp thu hẹp dần. Ở VN (Đ.2 HP 2013): tính giai cấp công nhân thống nhất biện chứng với tính xã hội; trong KTTT vẫn có khác biệt lợi ích cục bộ cần điều hòa bằng PL." },
@@ -3251,7 +3341,9 @@
 
       // Phát hiện các lỗi pháp lý chí mạng từ bộ tài liệu
       const fatalErrors = [];
-      if (norm.includes("307/2025")) fatalErrors.push("Dẫn văn bản ảo 'Nghị định 307/2025' (phải là NQ 1211/2016, NQ 27/2022, NQ 35/2023).");
+      const says3Levels = ["tỉnh – huyện – xã", "tỉnh - huyện - xã", "tỉnh, huyện, xã", "3 cấp tỉnh", "ba cấp tỉnh"].some(p => norm.includes(p));
+      const knows2Levels = ["2 cấp", "hai cấp", "203/2025"].some(p => norm.includes(p));
+      if (says3Levels && !knows2Levels) fatalErrors.push("Dùng quy định đã lỗi thời: từ 01/7/2025, Điều 110 HP 2013 (sửa đổi bởi NQ 203/2025/QH15) chỉ còn 2 cấp ĐVHC (tỉnh; xã, phường, đặc khu).");
       if (norm.includes("hộ gia đình là chủ thể độc lập") || norm.includes("tổ hợp tác là chủ thể độc lập")) fatalErrors.push("Sai luật thực định BLDS 2015: Điều 74 chỉ còn Cá nhân & Pháp nhân là chủ thể độc lập.");
       if (norm.includes("điều hòa mâu thuẫn giai cấp") && !norm.includes("không thể điều hòa")) fatalErrors.push("Sai bản chất Mác-Lênin: Nhà nước ra đời vì mâu thuẫn giai cấp KHÔNG THỂ điều hòa.");
       if (norm.includes("cơ quan nhà nước được làm những gì pháp luật không cấm")) fatalErrors.push("Sai nguyên tắc pháp chế: Cơ quan NN chỉ được làm những gì pháp luật CHO PHÉP.");
@@ -3283,7 +3375,7 @@ BÀI TRÌNH BÀY CỦA SINH VIÊN: "${userText}"
 QUY TẮC CHẤM NGHIÊM KHẮC:
 - Nếu sinh viên viết linh tinh, lạc đề, copy lại đề, hoặc không chạm ý nào trong barem: cho 0 đến 1.0 điểm (pct: 0-10).
 - Chỉ cho trên 7.0 điểm nếu nêu đúng bản chất, đủ ý chính và có ví dụ pháp lý thực định chuẩn.
-- Nếu mắc lỗi sai luật hiện hành (dẫn NĐ 307/2025 ảo, nói hộ gia đình là chủ thể độc lập BLDS 2015, nói NN điều hòa giai cấp, nói chế tài là quan trọng nhất...): trừ nặng và chỉ rõ trong feedback.
+- Nếu mắc lỗi sai luật hiện hành (nói ĐVHC hiện hành vẫn 3 cấp Tỉnh – Huyện – Xã trong khi Điều 110 HP 2013 đã được NQ 203/2025/QH15 sửa thành 2 cấp từ 01/7/2025, nói hộ gia đình là chủ thể độc lập BLDS 2015, nói NN điều hòa giai cấp, nói chế tài là quan trọng nhất...): trừ nặng và chỉ rõ trong feedback.
 Trả về JSON theo schema.`;
 
       const rawJson = await callGeminiAPI({
@@ -3328,7 +3420,7 @@ Trả về JSON theo schema.`;
       const systemPrompt = `${examiner.personaPrompt}
 Bạn đang ngồi trực tiếp ở Bàn Vấn Đáp môn Lý luận chung về Nhà nước và Pháp luật (chuẩn Đại học Luật Hà Nội).
 NGUYÊN TẮC BẮT BUỘC:
-1. Đọc kỹ Barem chuẩn của đề thi và bài trình bày của sinh viên. Nếu sinh viên trả lời lạc đề, sơ sài, hoặc mắc lỗi sai luật hiện hành (NĐ 307/2025 ảo, Hộ gia đình là chủ thể độc lập BLDS 2015, Hợp đồng là nguồn PL, Chế tài là quan trọng nhất, NN điều hòa giai cấp, CQNN được làm điều luật không cấm, nhầm lex lata với lex ferenda), HÃY CHỈ THẲNG VÀ XOÁY SÂU vào đúng chỗ hổng đó.
+1. Đọc kỹ Barem chuẩn của đề thi và bài trình bày của sinh viên. Nếu sinh viên trả lời lạc đề, sơ sài, hoặc mắc lỗi sai luật hiện hành (nói ĐVHC hiện hành vẫn 3 cấp dù Điều 110 HP 2013 đã sửa thành 2 cấp từ 01/7/2025, Hộ gia đình là chủ thể độc lập BLDS 2015, Hợp đồng là nguồn PL, Chế tài là quan trọng nhất, NN điều hòa giai cấp, CQNN được làm điều luật không cấm, nhầm lex lata với lex ferenda), HÃY CHỈ THẲNG VÀ XOÁY SÂU vào đúng chỗ hổng đó.
 2. Mỗi lượt CHỈ ĐẶT ĐÚNG 1 CÂU HỎI PHỤ DUY NHẤT (ngắn gọn, sắc bén như giảng viên hỏi thi thật, tối đa 3-4 câu văn). Sau đó DỪNG LẠI đợi sinh viên trả lời.
 3. Không tự ý chấm điểm tổng kết trong lượt hỏi phụ này. Xưng "Thầy/Cô" và gọi "em".`;
 
@@ -3368,7 +3460,7 @@ QUY TẮC CHẤM ĐIỂM CỰC KỲ NGHIÊM KHẮC – KHÔNG CHẤM HIỀN – 
   * Nếu chỉ chép định nghĩa sơ sài, không phân tích, không ví dụ điều luật ➔ Tối đa 1.5/3.5đ mỗi câu.
   * Nếu trả lời hỏi phụ hời hợt, sai bản chất hoặc không trả lời được ➔ Cho 0.0 đến 1.0/3.0đ.
   * Nếu sinh viên đã dùng gợi ý khung dàn ý (usedOutlineHint = true) ➔ Trừ 0.5đ tổng điểm trình bày.
-  * BẮT LỖI CHÍ MẠNG (trừ mạnh 1.0–1.5đ và ghi rõ vào fatalErrors): dẫn NĐ 307/2025 ảo; nói luật hiện hành đã bỏ cấp huyện (sai Điều 110 HP 2013); nói Hộ gia đình/Tổ hợp tác là chủ thể độc lập theo BLDS 2015; nói Hợp đồng là nguồn PL; nói Chế tài là biện pháp quan trọng nhất; nói NN điều hòa mâu thuẫn giai cấp; nói CQNN được làm điều luật không cấm.
+  * BẮT LỖI CHÍ MẠNG (trừ mạnh 1.0–1.5đ và ghi rõ vào fatalErrors): nói ĐVHC hiện hành vẫn 3 cấp Tỉnh – Huyện – Xã (sai: Điều 110 HP 2013 đã được NQ 203/2025/QH15 sửa thành 2 cấp, cấp huyện kết thúc hoạt động từ 01/7/2025); nói Hộ gia đình/Tổ hợp tác là chủ thể độc lập theo BLDS 2015; nói Hợp đồng là nguồn PL; nói Chế tài là biện pháp quan trọng nhất; nói NN điều hòa mâu thuẫn giai cấp; nói CQNN được làm điều luật không cấm.
 - Trả về ĐÚNG JSON theo schema yêu cầu.`;
 
       const chatText = chatLog.map(m => `${m.sender === "examiner" ? "Giám khảo" : "Sinh viên"}: ${m.text}`).join("\n");
@@ -4196,6 +4288,17 @@ Hãy chấm điểm thật chuẩn xác, nghiêm khắc và nhận xét chi ti�
        12. KHỞI TẠO ỨNG DỤNG & GẮN SỰ KIỆN TOÀN CỤC
        ========================================================= */
     document.addEventListener("DOMContentLoaded", () => {
+      // Đo chiều cao header để mục lục & bảng 50 câu bám ngay dưới, không bị che
+      const topHeader = document.querySelector(".top-header");
+      const setHeaderH = () => {
+        const h = getComputedStyle(topHeader).position === "sticky" ? topHeader.offsetHeight : 0;
+        document.documentElement.style.setProperty("--header-h", h + "px");
+      };
+      setHeaderH();
+      const headerObserver = new ResizeObserver(setHeaderH);
+      headerObserver.observe(topHeader);
+      window.addEventListener("resize", setHeaderH);
+
       applyTheme();
       renderAccountButton();
       renderTimer();
@@ -4395,7 +4498,7 @@ Hãy chấm điểm thật chuẩn xác, nghiêm khắc và nhận xét chi ti�
               <table class="acad-table">
                 <thead><tr><th>Vị trí</th><th>Lỗi lệch trong nguồn cũ</th><th>Đính chính chuẩn Giáo trình &amp; Luật hiện hành</th></tr></thead>
                 <tbody>
-                  <tr><td>Câu 2 (61c)</td><td>Dẫn văn bản ảo "Nghị định 307/2025".</td><td>Thay bằng <strong>Điều 110 HP 2013</strong>, <strong>NQ 1211/2016/UBTVQH13</strong> (sửa đổi bởi <strong>NQ 27/2022/UBTVQH15</strong>), <strong>NQ 35/2023</strong> &amp; <strong>NQ 76/2025/UBTVQH15 (15/4/2025)</strong>.</td></tr>
+                  <tr><td>Câu 2 (61c)</td><td>Coi ĐVHC hiện hành vẫn 3 cấp (Tỉnh – Huyện – Xã); dẫn NQ 1211/2016, NQ 35/2023 như văn bản còn hiệu lực.</td><td>Từ 01/7/2025 chỉ còn <strong>2 cấp</strong> theo <strong>Điều 110 HP 2013 sửa đổi bởi NQ 203/2025/QH15</strong>. Tiêu chuẩn ĐVHC: <strong>NQ 112/2025/UBTVQH15</strong> (từ 01/01/2026). Phân loại ĐVHC: <strong>NĐ 307/2025/NĐ-CP (27/11/2025)</strong>.</td></tr>
                   <tr><td>Kiểu NN (3/80c)</td><td>Xếp "Nhà nước Giéc-manh" vào Nhà nước chủ nô; ghi VN thời Pháp là nhà nước cận đại; đảo chủ thể "giai cấp vô sản".</td><td>Người <strong>Giéc-manh tiến thẳng lên Phong kiến</strong> (bỏ qua chủ nô); VN thời Pháp thuộc là <strong>thuộc địa nửa phong kiến</strong>; chủ thể biến đổi là <strong>giai cấp tư sản</strong>.</td></tr>
                   <tr><td>Câu 18 (61c)</td><td>Bỏ trống phần phương thức tham gia của bản thân.</td><td>Bổ sung đủ <strong>3 nhóm phương thức</strong>: Dân chủ đại diện (bầu cử), Dân chủ trực tiếp (góp ý luật, hoạt động Đoàn) &amp; Tuân thủ/khiếu nại tố cáo.</td></tr>
                   <tr><td>Câu 33 (61c)</td><td>Chốt cứng "52 án lệ tính đến 6/2022".</td><td>Cập nhật <strong>hơn 70 án lệ</strong> (NQ 04/2019/NQ-HĐTP); phân biệt 2 dạng án lệ (<em>Donoghue v. Stevenson 1932</em> vs <em>Án lệ 39/2020/AL</em>).</td></tr>
@@ -4578,6 +4681,17 @@ Hãy chấm điểm thật chuẩn xác, nghiêm khắc và nhận xét chi ti�
           switchMode("study");
           showToast("Đã đặt lại toàn bộ dữ liệu!");
         });
+      });
+
+      // Sao chép số điện thoại liên hệ
+      document.getElementById("btnCopyContactPhone").addEventListener("click", async () => {
+        const phone = "+84 327 182 043";
+        try {
+          await navigator.clipboard.writeText(phone);
+          showToast("📋 Đã sao chép số " + phone);
+        } catch (err) {
+          showToast("Số liên hệ: " + phone + " (hãy chép thủ công nhé)");
+        }
       });
 
       // Modal xác nhận
